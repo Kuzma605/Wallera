@@ -19,6 +19,9 @@ const LeadSchema = z.object({
   contact_method: z.enum(["phone", "whatsapp", "telegram"]).optional(),
   consent: z.literal(true),
   lead_source: z.string().trim().max(120).optional(),
+  utm_source: z.string().trim().max(120).optional(),
+  utm_medium: z.string().trim().max(120).optional(),
+  utm_campaign: z.string().trim().max(120).optional(),
   /** honeypot — must stay empty */
   website: z.string().max(0).optional(),
 });
