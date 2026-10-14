@@ -73,7 +73,7 @@ function ProductPage() {
       <section className="container-x grid gap-12 py-10 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <button onClick={() => setZoom((z) => !z)} className={cn("block w-full overflow-hidden rounded-sm bg-muted", zoom ? "cursor-zoom-out" : "cursor-zoom-in")} aria-label="Увеличить изображение">
-            <img src={IMG[p.images[img]]} alt={`${p.name} — ${p.collection}`} width={1200} height={1000} className={cn("aspect-[6/5] w-full object-cover transition-transform duration-700", zoom && "scale-150")} />
+            <img src={IMG[p.images[img] ?? "samples"]} alt={`${p.name} — ${p.collection}`} width={1200} height={1000} className={cn("aspect-[6/5] w-full object-cover transition-transform duration-700", zoom && "scale-150")} />
           </button>
           <div className="mt-3 flex gap-3">
             {p.images.map((k, i) => (
