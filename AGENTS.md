@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Business config (phones, WhatsApp, legal, pricing) lives in src/config/site.ts; content in src/data/*. Why: replace placeholders in one place.
+- Images are referenced only via src/data/images.ts registry. Why: swap concept renders for real photos without touching components.
+- Leads are inserted only through the `submitLead` server function with the admin client; the leads table has RLS and no anon/authenticated grants. Why: never expose private leads.
+- Unverified prices are `null`; UI must show "Цена уточняется" and the calculator must not show costs. Why: no fabricated pricing.
