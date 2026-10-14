@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CatalogIndexRouteImport } from './routes/catalog.index'
+import { Route as CatalogSlugRouteImport } from './routes/catalog.$slug'
+import { Route as SolutionsBedroomRouteImport } from './routes/solutions.bedroom'
+import { Route as SolutionsCommercialRouteImport } from './routes/solutions.commercial'
+import { Route as SolutionsLivingRoomRouteImport } from './routes/solutions.living-room'
+import { Route as SolutionsTvWallRouteImport } from './routes/solutions.tv-wall'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogIndexRoute = CatalogIndexRouteImport.update({
+  id: '/catalog/',
+  path: '/catalog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogSlugRoute = CatalogSlugRouteImport.update({
+  id: '/catalog/$slug',
+  path: '/catalog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsBedroomRoute = SolutionsBedroomRouteImport.update({
+  id: '/solutions/bedroom',
+  path: '/solutions/bedroom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsCommercialRoute = SolutionsCommercialRouteImport.update({
+  id: '/solutions/commercial',
+  path: '/solutions/commercial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsLivingRoomRoute = SolutionsLivingRoomRouteImport.update({
+  id: '/solutions/living-room',
+  path: '/solutions/living-room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsTvWallRoute = SolutionsTvWallRouteImport.update({
+  id: '/solutions/tv-wall',
+  path: '/solutions/tv-wall',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalog/$slug': typeof CatalogSlugRoute
+  '/solutions/bedroom': typeof SolutionsBedroomRoute
+  '/solutions/commercial': typeof SolutionsCommercialRoute
+  '/solutions/living-room': typeof SolutionsLivingRoomRoute
+  '/solutions/tv-wall': typeof SolutionsTvWallRoute
+  '/catalog/': typeof CatalogIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalog/$slug': typeof CatalogSlugRoute
+  '/solutions/bedroom': typeof SolutionsBedroomRoute
+  '/solutions/commercial': typeof SolutionsCommercialRoute
+  '/solutions/living-room': typeof SolutionsLivingRoomRoute
+  '/solutions/tv-wall': typeof SolutionsTvWallRoute
+  '/catalog': typeof CatalogIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catalog/$slug': typeof CatalogSlugRoute
+  '/solutions/bedroom': typeof SolutionsBedroomRoute
+  '/solutions/commercial': typeof SolutionsCommercialRoute
+  '/solutions/living-room': typeof SolutionsLivingRoomRoute
+  '/solutions/tv-wall': typeof SolutionsTvWallRoute
+  '/catalog/': typeof CatalogIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/catalog/$slug'
+    | '/solutions/bedroom'
+    | '/solutions/commercial'
+    | '/solutions/living-room'
+    | '/solutions/tv-wall'
+    | '/catalog/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/catalog/$slug'
+    | '/solutions/bedroom'
+    | '/solutions/commercial'
+    | '/solutions/living-room'
+    | '/solutions/tv-wall'
+    | '/catalog'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalog/$slug'
+    | '/solutions/bedroom'
+    | '/solutions/commercial'
+    | '/solutions/living-room'
+    | '/solutions/tv-wall'
+    | '/catalog/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CatalogSlugRoute: typeof CatalogSlugRoute
+  SolutionsBedroomRoute: typeof SolutionsBedroomRoute
+  SolutionsCommercialRoute: typeof SolutionsCommercialRoute
+  SolutionsLivingRoomRoute: typeof SolutionsLivingRoomRoute
+  SolutionsTvWallRoute: typeof SolutionsTvWallRoute
+  CatalogIndexRoute: typeof CatalogIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalog/': {
+      id: '/catalog/'
+      path: '/catalog'
+      fullPath: '/catalog/'
+      preLoaderRoute: typeof CatalogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog/$slug': {
+      id: '/catalog/$slug'
+      path: '/catalog/$slug'
+      fullPath: '/catalog/$slug'
+      preLoaderRoute: typeof CatalogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/bedroom': {
+      id: '/solutions/bedroom'
+      path: '/solutions/bedroom'
+      fullPath: '/solutions/bedroom'
+      preLoaderRoute: typeof SolutionsBedroomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/commercial': {
+      id: '/solutions/commercial'
+      path: '/solutions/commercial'
+      fullPath: '/solutions/commercial'
+      preLoaderRoute: typeof SolutionsCommercialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/living-room': {
+      id: '/solutions/living-room'
+      path: '/solutions/living-room'
+      fullPath: '/solutions/living-room'
+      preLoaderRoute: typeof SolutionsLivingRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/tv-wall': {
+      id: '/solutions/tv-wall'
+      path: '/solutions/tv-wall'
+      fullPath: '/solutions/tv-wall'
+      preLoaderRoute: typeof SolutionsTvWallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CatalogSlugRoute: CatalogSlugRoute,
+  SolutionsBedroomRoute: SolutionsBedroomRoute,
+  SolutionsCommercialRoute: SolutionsCommercialRoute,
+  SolutionsLivingRoomRoute: SolutionsLivingRoomRoute,
+  SolutionsTvWallRoute: SolutionsTvWallRoute,
+  CatalogIndexRoute: CatalogIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
