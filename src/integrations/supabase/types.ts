@@ -14,7 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      leads: {
+        Row: {
+          city: string | null
+          consent: boolean
+          contact_method: string | null
+          created_at: string
+          estimated_area: number | null
+          estimated_budget: number | null
+          id: string
+          installation_requested: boolean | null
+          lead_source: string | null
+          lead_type: string
+          message: string | null
+          name: string
+          phone: string
+          selected_product: string | null
+          status: string
+        }
+        Insert: {
+          city?: string | null
+          consent?: boolean
+          contact_method?: string | null
+          created_at?: string
+          estimated_area?: number | null
+          estimated_budget?: number | null
+          id?: string
+          installation_requested?: boolean | null
+          lead_source?: string | null
+          lead_type: string
+          message?: string | null
+          name: string
+          phone: string
+          selected_product?: string | null
+          status?: string
+        }
+        Update: {
+          city?: string | null
+          consent?: boolean
+          contact_method?: string | null
+          created_at?: string
+          estimated_area?: number | null
+          estimated_budget?: number | null
+          id?: string
+          installation_requested?: boolean | null
+          lead_source?: string | null
+          lead_type?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          selected_product?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
