@@ -20,7 +20,7 @@ export const NAV = [
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link to="/" className={`flex items-center ${className}`} aria-label="WALLERA — на главную">
-      <img src={logoAsset.url} alt="WALLERA — декоративные стеновые панели" width={64} height={64} className="h-11 w-11 rounded-full" />
+      <img src={logoAsset.url} alt="WALLERA — декоративные стеновые панели" width={64} height={64} className="h-12 w-12 rounded-full md:h-14 md:w-14" />
     </Link>
   );
 }
