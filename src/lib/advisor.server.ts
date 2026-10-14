@@ -21,7 +21,7 @@ ${PRODUCTS.map((p) => `- ${p.slug}: ${p.name} — ${p.collection}; цвет: ${p
 {"room_summary": string (2–3 предложения о комнате, свете, стиле), "recommendations": [{"slug": string, "reason": string, "placement": string (какую стену/зону отделать)}], "tips": [string] (2–4 совета по сочетанию с мебелью, светом)}`;
 
 export async function runAdvisor(image: string, style: string): Promise<AdvisorResult> {
-  const apiKey = process.env.LOVABLE_API_KEY;
+  const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI не настроен");
   const provider = createOpenAI({
     baseURL: "https://ai.gateway.lovable.dev/v1",
