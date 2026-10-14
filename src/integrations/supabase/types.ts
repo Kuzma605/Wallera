@@ -31,6 +31,9 @@ export type Database = {
           phone: string
           selected_product: string | null
           status: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
         }
         Insert: {
           city?: string | null
@@ -48,6 +51,9 @@ export type Database = {
           phone: string
           selected_product?: string | null
           status?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
         }
         Update: {
           city?: string | null
@@ -65,6 +71,9 @@ export type Database = {
           phone?: string
           selected_product?: string | null
           status?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
         }
         Relationships: []
       }
