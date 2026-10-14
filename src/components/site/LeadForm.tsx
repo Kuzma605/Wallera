@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { submitLead, type LeadInput } from "@/lib/leads.functions";
 import { track, type AnalyticsEvent } from "@/lib/analytics";
+import { getUtmTags } from "@/lib/utm";
 import { cn } from "@/lib/utils";
 
 type LeadType = LeadInput["lead_type"];
@@ -80,6 +81,7 @@ export function LeadForm({ type, source, title, submitLabel = "Отправит�
           contact_method: (fd.get("contact_method") as "phone" | "whatsapp" | "telegram") || undefined,
           consent: true,
           lead_source: source,
+          ...getUtmTags(),
           website: String(fd.get("website") ?? ""),
           ...context,
           ...(areaVal && areaVal > 0 ? { estimated_area: areaVal } : {}),
