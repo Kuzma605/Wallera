@@ -10,8 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BusinessRouteImport } from './routes/business'
+import { Route as CalculatorRouteImport } from './routes/calculator'
+import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as DesignersRouteImport } from './routes/designers'
+import { Route as InspirationRouteImport } from './routes/inspiration'
+import { Route as InstallationRouteImport } from './routes/installation'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as CatalogIndexRouteImport } from './routes/catalog.index'
 import { Route as CatalogSlugRouteImport } from './routes/catalog.$slug'
+import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
 import { Route as SolutionsBedroomRouteImport } from './routes/solutions.bedroom'
 import { Route as SolutionsCommercialRouteImport } from './routes/solutions.commercial'
 import { Route as SolutionsLivingRoomRouteImport } from './routes/solutions.living-room'
@@ -22,6 +32,51 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessRoute = BusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculatorRoute = CalculatorRouteImport.update({
+  id: '/calculator',
+  path: '/calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactsRoute = ContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignersRoute = DesignersRouteImport.update({
+  id: '/designers',
+  path: '/designers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InspirationRoute = InspirationRouteImport.update({
+  id: '/inspiration',
+  path: '/inspiration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallationRoute = InstallationRouteImport.update({
+  id: '/installation',
+  path: '/installation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogIndexRoute = CatalogIndexRouteImport.update({
   id: '/catalog/',
   path: '/catalog/',
@@ -30,6 +85,11 @@ const CatalogIndexRoute = CatalogIndexRouteImport.update({
 const CatalogSlugRoute = CatalogSlugRouteImport.update({
   id: '/catalog/$slug',
   path: '/catalog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
+  id: '/solutions/',
+  path: '/solutions/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsBedroomRoute = SolutionsBedroomRouteImport.update({
@@ -55,70 +115,140 @@ const SolutionsTvWallRoute = SolutionsTvWallRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/business': typeof BusinessRoute
+  '/calculator': typeof CalculatorRoute
+  '/contacts': typeof ContactsRoute
+  '/designers': typeof DesignersRoute
+  '/inspiration': typeof InspirationRoute
+  '/installation': typeof InstallationRoute
+  '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/living-room': typeof SolutionsLivingRoomRoute
   '/solutions/tv-wall': typeof SolutionsTvWallRoute
   '/catalog/': typeof CatalogIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/business': typeof BusinessRoute
+  '/calculator': typeof CalculatorRoute
+  '/contacts': typeof ContactsRoute
+  '/designers': typeof DesignersRoute
+  '/inspiration': typeof InspirationRoute
+  '/installation': typeof InstallationRoute
+  '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/living-room': typeof SolutionsLivingRoomRoute
   '/solutions/tv-wall': typeof SolutionsTvWallRoute
   '/catalog': typeof CatalogIndexRoute
+  '/solutions': typeof SolutionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/business': typeof BusinessRoute
+  '/calculator': typeof CalculatorRoute
+  '/contacts': typeof ContactsRoute
+  '/designers': typeof DesignersRoute
+  '/inspiration': typeof InspirationRoute
+  '/installation': typeof InstallationRoute
+  '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/living-room': typeof SolutionsLivingRoomRoute
   '/solutions/tv-wall': typeof SolutionsTvWallRoute
   '/catalog/': typeof CatalogIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/business'
+    | '/calculator'
+    | '/contacts'
+    | '/designers'
+    | '/inspiration'
+    | '/installation'
+    | '/privacy'
+    | '/sitemap.xml'
     | '/catalog/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
     | '/solutions/living-room'
     | '/solutions/tv-wall'
     | '/catalog/'
+    | '/solutions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/business'
+    | '/calculator'
+    | '/contacts'
+    | '/designers'
+    | '/inspiration'
+    | '/installation'
+    | '/privacy'
+    | '/sitemap.xml'
     | '/catalog/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
     | '/solutions/living-room'
     | '/solutions/tv-wall'
     | '/catalog'
+    | '/solutions'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/business'
+    | '/calculator'
+    | '/contacts'
+    | '/designers'
+    | '/inspiration'
+    | '/installation'
+    | '/privacy'
+    | '/sitemap.xml'
     | '/catalog/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
     | '/solutions/living-room'
     | '/solutions/tv-wall'
     | '/catalog/'
+    | '/solutions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BusinessRoute: typeof BusinessRoute
+  CalculatorRoute: typeof CalculatorRoute
+  ContactsRoute: typeof ContactsRoute
+  DesignersRoute: typeof DesignersRoute
+  InspirationRoute: typeof InspirationRoute
+  InstallationRoute: typeof InstallationRoute
+  PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   CatalogSlugRoute: typeof CatalogSlugRoute
   SolutionsBedroomRoute: typeof SolutionsBedroomRoute
   SolutionsCommercialRoute: typeof SolutionsCommercialRoute
   SolutionsLivingRoomRoute: typeof SolutionsLivingRoomRoute
   SolutionsTvWallRoute: typeof SolutionsTvWallRoute
   CatalogIndexRoute: typeof CatalogIndexRoute
+  SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -128,6 +258,69 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business': {
+      id: '/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof BusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculator': {
+      id: '/calculator'
+      path: '/calculator'
+      fullPath: '/calculator'
+      preLoaderRoute: typeof CalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacts': {
+      id: '/contacts'
+      path: '/contacts'
+      fullPath: '/contacts'
+      preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/designers': {
+      id: '/designers'
+      path: '/designers'
+      fullPath: '/designers'
+      preLoaderRoute: typeof DesignersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inspiration': {
+      id: '/inspiration'
+      path: '/inspiration'
+      fullPath: '/inspiration'
+      preLoaderRoute: typeof InspirationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/installation': {
+      id: '/installation'
+      path: '/installation'
+      fullPath: '/installation'
+      preLoaderRoute: typeof InstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catalog/': {
@@ -142,6 +335,13 @@ declare module '@tanstack/react-router' {
       path: '/catalog/$slug'
       fullPath: '/catalog/$slug'
       preLoaderRoute: typeof CatalogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/': {
+      id: '/solutions/'
+      path: '/solutions'
+      fullPath: '/solutions/'
+      preLoaderRoute: typeof SolutionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solutions/bedroom': {
@@ -177,12 +377,22 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BusinessRoute: BusinessRoute,
+  CalculatorRoute: CalculatorRoute,
+  ContactsRoute: ContactsRoute,
+  DesignersRoute: DesignersRoute,
+  InspirationRoute: InspirationRoute,
+  InstallationRoute: InstallationRoute,
+  PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   CatalogSlugRoute: CatalogSlugRoute,
   SolutionsBedroomRoute: SolutionsBedroomRoute,
   SolutionsCommercialRoute: SolutionsCommercialRoute,
   SolutionsLivingRoomRoute: SolutionsLivingRoomRoute,
   SolutionsTvWallRoute: SolutionsTvWallRoute,
   CatalogIndexRoute: CatalogIndexRoute,
+  SolutionsIndexRoute: SolutionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
