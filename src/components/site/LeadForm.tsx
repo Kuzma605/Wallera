@@ -51,9 +51,9 @@ export function LeadForm({ type, source, title, submitLabel = "Отправит�
     const phone = String(fd.get("phone") ?? "").trim();
     const consent = fd.get("consent") === "on";
     const errs: Record<string, string> = {};
-    if (name.length < 2) errs.name = "Укажите имя";
-    if (!/^[+\d\s()-]{10,20}$/.test(phone)) errs.phone = "Укажите корректный номер телефона";
-    if (!consent) errs.consent = "Необходимо согласие на обработку данных";
+    if (name.length < 2) errs["name"] = "Укажите имя";
+    if (!/^[+\d\s()-]{10,20}$/.test(phone)) errs["phone"] = "Укажите корректный номер телефона";
+    if (!consent) errs["consent"] = "Необходимо согласие на обработку данных";
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
@@ -111,10 +111,10 @@ export function LeadForm({ type, source, title, submitLabel = "Отправит�
       {title && <h3 className="display text-3xl mb-2">{title}</h3>}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Имя" error={errors.name}>
+        <Field label="Имя" error={errors["name"]}>
           <input name="name" autoComplete="name" className={fieldCls} placeholder="Как к вам обращаться" />
         </Field>
-        <Field label="Телефон" error={errors.phone}>
+        <Field label="Телефон" error={errors["phone"]}>
           <input name="phone" type="tel" inputMode="tel" autoComplete="tel" className={fieldCls} placeholder="+7 7__ ___ __ __" />
         </Field>
         <Field label="Город">
@@ -143,7 +143,7 @@ export function LeadForm({ type, source, title, submitLabel = "Отправит�
           <Link to="/privacy" className="underline underline-offset-2">политикой конфиденциальности</Link>
         </span>
       </label>
-      {errors.consent && <p className="text-sm text-destructive">{errors.consent}</p>}
+      {errors["consent"] && <p className="text-sm text-destructive">{errors["consent"]}</p>}
       {state === "error" && (
         <p className="text-sm text-destructive" role="alert">
           {serverError || "Не удалось отправить заявку"}. Попробуйте ещё раз или напишите нам в WhatsApp.
@@ -156,7 +156,7 @@ export function LeadForm({ type, source, title, submitLabel = "Отправит�
   );
 }
 
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+function Field({ label, error, children }: { label: string; error?: string | undefined; children: React.ReactNode }) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</span>

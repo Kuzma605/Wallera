@@ -73,7 +73,7 @@ export function ProductCard({ p, view = "grid" }: { p: Product; view?: "grid" | 
   return (
     <article className={cn("group flex", view === "grid" ? "flex-col" : "flex-col sm:flex-row gap-6 border-b border-border pb-6")}>
       <Link to="/catalog/$slug" params={{ slug: p.slug }} className={cn("block overflow-hidden rounded-sm bg-muted", view === "list" && "sm:w-64 shrink-0")}>
-        <img src={IMG[p.images[0]]} alt={`Панель ${p.name}, коллекция «${p.collection}»`} loading="lazy" width={600} height={750} className="aspect-[4/5] w-full object-cover img-zoom" />
+        <img src={IMG[p.images[0] ?? "samples"]} alt={`Панель ${p.name}, коллекция «${p.collection}»`} loading="lazy" width={600} height={750} className="aspect-[4/5] w-full object-cover img-zoom" />
       </Link>
       <div className={cn("flex flex-1 flex-col", view === "grid" && "pt-5")}>
         <div className="eyebrow">{p.collection}</div>
@@ -268,7 +268,7 @@ const VIS: Record<string, Record<string, ImageKey>> = {
 export function Visualizer() {
   const [sc, setSc] = useState("living");
   const [pr, setPr] = useState("nordic-light");
-  const options = PRODUCTS.filter((p) => p.slug in VIS.living);
+  const options = PRODUCTS.filter((p) => p.slug in (VIS["living"] ?? {}));
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
       <div className="space-y-8">
@@ -295,7 +295,7 @@ export function Visualizer() {
       </div>
       <div>
         <div className="overflow-hidden rounded-sm">
-          <img key={sc + pr} src={IMG[VIS[sc][pr]]} alt="Пример интерьера с выбранной коллекцией" loading="lazy" width={1600} height={1000} className="aspect-[16/10] w-full object-cover fade-up" />
+          <img key={sc + pr} src={IMG[VIS[sc]?.[pr] ?? "hero"]} alt="Пример интерьера с выбранной коллекцией" loading="lazy" width={1600} height={1000} className="aspect-[16/10] w-full object-cover fade-up" />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Пример интерьера из галереи, а не визуализация вашей комнаты. Персональная визуализация по фото — скоро.</p>
       </div>

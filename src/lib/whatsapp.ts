@@ -6,7 +6,7 @@ export function whatsappUrl(text?: string) {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 }
 
-export function estimateMessage(opts: { area?: number; product?: string; install?: boolean }) {
+export function estimateMessage(opts: { area?: number | undefined; product?: string | undefined; install?: boolean | undefined }) {
   const parts = ["Здравствуйте! Хочу рассчитать стоимость декоративных панелей."];
   if (opts.area) parts.push(`Площадь стены: ${opts.area.toFixed(1)} м².`);
   if (opts.product) parts.push(`Коллекция: ${opts.product}.`);

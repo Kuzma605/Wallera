@@ -42,7 +42,8 @@ export const submitLead = createServerFn({ method: "POST" })
       throw new Error("Слишком много заявок. Попробуйте позже или напишите нам в WhatsApp.");
     }
 
-    const { error } = await supabaseAdmin.from("leads").insert({ ...row, status: "new" });
+    const clean = Object.fromEntries(Object.entries(row).filter(([, v]) => v !== undefined)) as typeof row & { name: string; phone: string; lead_type: string };
+    const { error } = await supabaseAdmin.from("leads").insert({ ...clean, status: "new" } as never);
     if (error) {
       console.error("lead insert failed", error.message);
       throw new Error("Не удалось отправить заявку");
