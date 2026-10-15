@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { IMG } from "@/data/images";
 import { FAQ } from "@/data/content";
 import { seo } from "@/lib/seo";
+import { ld, organizationSchema, websiteSchema } from "@/lib/schema";
 import { Calculator } from "@/components/site/Calculator";
 import { LeadForm } from "@/components/site/LeadForm";
 import {
@@ -11,12 +12,14 @@ import {
 } from "@/components/site/Blocks";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    seo({
+  head: () => ({
+    ...seo({
       title: "WALLERA — декоративные стеновые панели в Алматы",
       description: "Бамбуковые декоративные панели для стен с монтажом под ключ в Алматы. Подберём дизайн, рассчитаем стоимость и преобразим интерьер без масштабного ремонта.",
       path: "/",
     }),
+    scripts: [ld(organizationSchema()), ld(websiteSchema())],
+  }),
   component: Home,
 });
 
