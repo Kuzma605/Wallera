@@ -19,8 +19,9 @@ function Contacts() {
         <div className="space-y-6">
           <Item k="Телефон"><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></Item>
           <Item k="Email"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></Item>
-          <Item k="Адрес">{SITE.address}</Item>
-          <Item k="Часы работы">{SITE.hours}</Item>
+          <Item k="Адрес"><span className="text-xl">{SITE.address}</span></Item>
+          {SITE.hours && <Item k="Часы работы">{SITE.hours}</Item>}
+          <Item k="БИН">{SITE.legal.bin}</Item>
           <div className="flex flex-wrap gap-3 pt-4">
             <Button asChild variant="whatsapp" size="lg"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={onWhatsappClick("contacts")}>Написать в WhatsApp</a></Button>
             <Button asChild variant="outline" size="lg"><a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></Button>

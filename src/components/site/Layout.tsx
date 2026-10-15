@@ -114,12 +114,13 @@ export function SiteFooter() {
           <a href={SITE.phoneHref} className="block hover:text-ink-foreground">{SITE.phoneDisplay}</a>
           <a href={`mailto:${SITE.email}`} className="block hover:text-ink-foreground">{SITE.email}</a>
           <p>{SITE.address}</p>
+          <p>БИН {SITE.legal.bin}</p>
           <Link to="/contacts" className="block underline underline-offset-4">Все контакты</Link>
         </div>
       </div>
       <div className="border-t border-ink-foreground/10">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-ink-foreground/50 md:flex-row md:justify-between">
-          <span>© {new Date().getFullYear()} WALLERA · {SITE.legal.company} · {SITE.legal.bin}</span>
+          <span>© {new Date().getFullYear()} WALLERA{SITE.legal.company ? ` · ${SITE.legal.company}` : ""} · БИН {SITE.legal.bin}</span>
           <Link to="/privacy" className="hover:text-ink-foreground">Политика конфиденциальности</Link>
         </div>
       </div>

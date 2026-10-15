@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
+import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { calculate, sheetsNeeded } from "@/lib/calc";
-import { PRODUCTS } from "@/data/products";
-import { PRICING, formatPrice } from "@/config/site";
+import { calculate, sheetArea, sheetsNeeded } from "@/lib/calc";
+import { PANEL_MODELS, PRICING, formatPrice } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { whatsappUrl, estimateMessage, onWhatsappClick } from "@/lib/whatsapp";
 import { LeadForm, fieldCls } from "./LeadForm";
@@ -14,42 +14,33 @@ interface Props {
   initialProduct?: string;
 }
 
+type RectStr = { width: string; height: string };
+const PENDING = "Рассчитывается после уточнения условий";
+const num = (s: string) => Math.max(0, parseFloat(s.replace(",", ".")) || 0);
+const fmt = (n: number) => n.toFixed(2).replace(".", ",");
+
 export function Calculator({ compact = false, initialProduct = "" }: Props) {
-  const [width, setWidth] = useState("4");
-  const [height, setHeight] = useState("2.7");
-  const [walls, setWalls] = useState("1");
-  const [openW, setOpenW] = useState("");
-  const [openH, setOpenH] = useState("");
+  const [walls, setWalls] = useState<RectStr[]>([{ width: "4", height: "2.7" }]);
+  const [openings, setOpenings] = useState<RectStr[]>([]);
   const [waste, setWaste] = useState("10");
   const [install, setInstall] = useState<"diy" | "turnkey">("turnkey");
-  const [productSlug, setProductSlug] = useState(initialProduct);
+  const [modelId, setModelId] = useState(PANEL_MODELS.some((m) => m.id === initialProduct) ? initialProduct : PANEL_MODELS[0]?.id ?? "");
   const [showForm, setShowForm] = useState(false);
   const started = useRef(false);
   const completed = useRef(false);
+  const { pathname } = useLocation();
 
-  const num = (s: string) => Math.max(0, parseFloat(s.replace(",", ".")) || 0);
+  const toRect = (r: RectStr) => ({ width: num(r.width), height: num(r.height) });
   const res = useMemo(
-    () =>
-      calculate({
-        width: num(width),
-        height: num(height),
-        walls: num(walls),
-        openings: num(openW) * num(openH),
-        waste: num(waste),
-      }),
-    [width, height, walls, openW, openH, waste],
+    () => calculate({ walls: walls.map(toRect), openings: openings.map(toRect), waste: num(waste) }),
+    [walls, openings, waste],
   );
-  const product = PRODUCTS.find((p) => p.slug === productSlug);
-  const materialCost =
-    product?.price != null
-      ? product.pricing_unit === "m2"
-        ? res.purchase * product.price
-        : product.dimensions
-          ? sheetsNeeded(res.purchase, product.dimensions) * product.price
-          : null
-      : null;
+  const model = PANEL_MODELS.find((m) => m.id === modelId);
+  const sheets = model?.sheet ? sheetsNeeded(res.purchase, model.sheet) : null;
+  const panelsCost = sheets != null && model?.sheetPrice != null ? sheets * model.sheetPrice : null;
+  const adhesiveCost = PRICING.adhesivePerM2 != null ? res.purchase * PRICING.adhesivePerM2 : null;
   const installCost = install === "turnkey" && PRICING.installationPerM2 != null ? res.net * PRICING.installationPerM2 : null;
-  const sheets = product?.pricing_unit === "sheet" && product.dimensions ? sheetsNeeded(res.purchase, product.dimensions) : null;
+  const deliveryCost = PRICING.delivery;
 
   const onInput = () => {
     if (!started.current) {
@@ -64,81 +55,97 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
     }
   }, [res.net, compact]);
 
-  const invalidOpen = num(openW) * num(openH) > res.gross && res.gross > 0;
+  const invalidOpen = res.openings > res.gross && res.gross > 0;
+
+  const details = [
+    "Расчёт из калькулятора:",
+    `Модель: ${model?.name ?? "не выбрана"}`,
+    ...walls.map((w, i) => `Стена ${i + 1}: ${fmt(num(w.width))} × ${fmt(num(w.height))} м`),
+    ...openings.map((o, i) => `Проём ${i + 1}: ${fmt(num(o.width))} × ${fmt(num(o.height))} м`),
+    `Площадь стен: ${fmt(res.gross)} м²`,
+    `Чистая площадь: ${fmt(res.net)} м²`,
+    `Запас: ${num(waste)}%, расчётная площадь: ${fmt(res.purchase)} м²`,
+    `Листов: ${sheets ?? "уточнить"}`,
+    `Предварительная стоимость панелей: ${panelsCost != null ? formatPrice(panelsCost) : "уточнить"}`,
+    `Монтаж: ${install === "turnkey" ? "нужен" : "самостоятельно"}`,
+    `Страница: ${pathname}`,
+  ].join("\n");
 
   return (
     <div className={cn("grid gap-8", !compact && "lg:grid-cols-[1.1fr_1fr]")} onInput={onInput}>
-      <div className="space-y-5">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <NumField label="Ширина стены, м" value={width} onChange={setWidth} />
-          <NumField label="Высота стены, м" value={height} onChange={setHeight} />
-          <NumField label="Кол-во стен" value={walls} onChange={setWalls} step="1" />
-        </div>
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Проёмы (окна, двери) — суммарно</p>
-          <div className="grid grid-cols-2 gap-4">
-            <NumField label="Ширина, м" value={openW} onChange={setOpenW} placeholder="0" />
-            <NumField label="Высота, м" value={openH} onChange={setOpenH} placeholder="0" />
-          </div>
-          {invalidOpen && <p className="mt-2 text-sm text-destructive">Площадь проёмов больше площади стен</p>}
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Коллекция</span>
-            <select className={fieldCls} value={productSlug} onChange={(e) => setProductSlug(e.target.value)}>
-              <option value="">Ещё не выбрана</option>
-              {PRODUCTS.map((p) => (
-                <option key={p.slug} value={p.slug}>{p.name} — {p.collection}</option>
-              ))}
-            </select>
-          </label>
-          <NumField label="Запас на подрезку, %" value={waste} onChange={setWaste} step="1" />
-        </div>
-        <fieldset>
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Монтаж</legend>
-          <div className="grid grid-cols-2 gap-2">
-            {(["diy", "turnkey"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={install === v}
-                onClick={() => setInstall(v)}
-                className={cn("h-12 rounded-sm border text-sm transition-colors", install === v ? "border-foreground bg-foreground text-background" : "border-input bg-card hover:border-foreground")}
-              >
-                {v === "diy" ? "Самостоятельно" : "Под ключ"}
-              </button>
+      <div className="space-y-6">
+        <label className="block">
+          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Модель панели</span>
+          <select className={fieldCls} value={modelId} onChange={(e) => setModelId(e.target.value)}>
+            {PANEL_MODELS.map((m) => (
+              <option key={m.id} value={m.id}>{m.name}</option>
             ))}
-          </div>
-        </fieldset>
+          </select>
+          {model && (
+            <span className="mt-2 block text-sm text-muted-foreground">
+              {model.sheet ? `Лист ${model.sheet.width} × ${model.sheet.height} мм (${fmt(sheetArea(model.sheet))} м²)` : "Размер листа уточняется"}
+              {model.thickness ? `, толщина ${model.thickness} мм` : ""}.{" "}
+              <a href={model.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Источник</a>
+            </span>
+          )}
+        </label>
+
+        <RectList title="Стены" items={walls} onChange={setWalls} min={1} addLabel="Добавить стену" prefix="Стена" />
+        <RectList title="Проёмы (окна, двери)" items={openings} onChange={setOpenings} min={0} addLabel="Добавить проём" prefix="Проём" />
+        {invalidOpen && <p className="text-sm text-destructive">Площадь проёмов больше площади стен</p>}
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <NumField label="Запас на подрезку, %" value={waste} onChange={setWaste} step="1" />
+          <fieldset>
+            <legend className="mb-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">Монтаж</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {(["diy", "turnkey"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={install === v}
+                  onClick={() => setInstall(v)}
+                  className={cn("h-12 rounded-sm border text-sm transition-colors", install === v ? "border-foreground bg-foreground text-background" : "border-input bg-card hover:border-foreground")}
+                >
+                  {v === "diy" ? "Сам" : "Под ключ"}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        </div>
       </div>
 
       <div className="flex flex-col rounded-sm bg-ink p-6 text-ink-foreground md:p-8" aria-live="polite">
         <div className="eyebrow !text-ink-foreground/60">Предварительный расчёт</div>
         <dl className="mt-6 space-y-4">
-          <Row label="Площадь стен" value={`${res.gross.toFixed(2)} м²`} />
-          <Row label="Чистая площадь" value={`${res.net.toFixed(2)} м²`} />
-          <Row label={`С запасом ${num(waste)}%`} value={`${res.purchase.toFixed(2)} м²`} big />
-          {sheets != null && <Row label="Ориентировочно листов" value={`${sheets} шт.`} />}
-          {materialCost != null && <Row label="Материалы" value={`≈ ${formatPrice(materialCost)}`} />}
-          {installCost != null && <Row label="Монтаж под ключ" value={`≈ ${formatPrice(installCost)}`} />}
+          <Row label="Площадь стен" value={`${fmt(res.gross)} м²`} />
+          <Row label="Чистая площадь" value={`${fmt(res.net)} м²`} />
+          <Row label={`С запасом ${num(waste)}%`} value={`${fmt(res.purchase)} м²`} big />
+          <Row label="Количество листов" value={sheets != null ? `${sheets} шт.` : "Уточнить"} />
+          <Row label="Цена листа" value={model?.sheetPrice != null ? formatPrice(model.sheetPrice) : "Уточнить цену"} />
         </dl>
-        {materialCost == null && (
-          <p className="mt-6 border-l-2 border-wood pl-4 text-sm text-ink-foreground/80">
-            Оставьте заявку — рассчитаем стоимость по выбранной коллекции.
-          </p>
-        )}
+
+        <div className="mt-8 eyebrow !text-ink-foreground/60">Смета</div>
+        <dl className="mt-4 space-y-3">
+          <Row label="Панели" value={panelsCost != null ? `≈ ${formatPrice(panelsCost)}` : "Уточнить цену"} />
+          <Row label="Клей и комплектующие" value={adhesiveCost != null ? `≈ ${formatPrice(adhesiveCost)}` : PENDING} small />
+          <Row label="Монтаж" value={install === "diy" ? "Не требуется" : installCost != null ? `≈ ${formatPrice(installCost)}` : PENDING} small />
+          <Row label="Доставка" value={deliveryCost != null ? formatPrice(deliveryCost) : PENDING} small />
+        </dl>
+
+        {model && <p className="mt-6 border-l-2 border-wood pl-4 text-sm text-ink-foreground/80">{model.priceNote}</p>}
         <p className="mt-4 text-xs text-ink-foreground/50">
-          Это предварительная оценка. Итоговое количество зависит от размера панелей, схемы раскроя и условий монтажа.
+          Количество листов округляется вверх; стоимость панелей = целые листы × цена листа. Итог зависит от схемы раскроя и условий монтажа.
         </p>
         <div className="mt-auto grid gap-3 pt-6">
           {compact ? (
             <Button asChild variant="hero" size="lg"><Link to="/calculator">Получить точный расчёт</Link></Button>
           ) : (
-            <Button variant="hero" size="lg" onClick={() => setShowForm(true)}>Получить точный расчёт</Button>
+            <Button variant="hero" size="lg" onClick={() => { setShowForm(true); setTimeout(() => document.getElementById("calc-form")?.scrollIntoView({ behavior: "smooth" }), 50); }}>Получить точный расчёт</Button>
           )}
           <Button asChild variant="heroOutline" size="lg">
             <a
-              href={whatsappUrl(estimateMessage({ area: res.purchase, product: product?.name, install: install === "turnkey" }))}
+              href={whatsappUrl(estimateMessage({ area: res.purchase, product: model?.name, install: install === "turnkey" }))}
               target="_blank"
               rel="noopener noreferrer"
               onClick={onWhatsappClick("calculator")}
@@ -155,11 +162,12 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
             type="estimate"
             source="calculator"
             title="Получить точный расчёт"
+            details={details}
             context={{
               estimated_area: Number(res.purchase.toFixed(2)),
-              selected_product: product?.name,
+              ...(model ? { selected_product: model.name } : {}),
               installation_requested: install === "turnkey",
-              ...(materialCost != null ? { estimated_budget: Math.round(materialCost + (installCost ?? 0)) } : {}),
+              ...(panelsCost != null ? { estimated_budget: panelsCost } : {}),
             }}
           />
         </div>
@@ -168,7 +176,36 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
   );
 }
 
-function NumField({ label, value, onChange, step = "0.1", placeholder }: { label: string; value: string; onChange: (v: string) => void; step?: string; placeholder?: string }) {
+function RectList({ title, items, onChange, min, addLabel, prefix }: { title: string; items: RectStr[]; onChange: (v: RectStr[]) => void; min: number; addLabel: string; prefix: string }) {
+  const set = (i: number, k: keyof RectStr, v: string) => onChange(items.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
+  return (
+    <div>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{title}</p>
+      <div className="space-y-3">
+        {items.map((r, i) => (
+          <div key={i} className="grid grid-cols-[1fr_1fr_auto] items-end gap-3">
+            <NumField label={`${prefix} ${i + 1}: ширина, м`} value={r.width} onChange={(v) => set(i, "width", v)} placeholder="0" />
+            <NumField label="высота, м" value={r.height} onChange={(v) => set(i, "height", v)} placeholder="0" />
+            <button
+              type="button"
+              aria-label={`Удалить: ${prefix} ${i + 1}`}
+              disabled={items.length <= min}
+              onClick={() => onChange(items.filter((_, j) => j !== i))}
+              className="flex h-12 w-12 items-center justify-center rounded-sm border border-input text-muted-foreground hover:border-foreground disabled:opacity-30"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        ))}
+      </div>
+      <button type="button" onClick={() => onChange([...items, { width: "", height: "" }])} className="mt-3 inline-flex items-center gap-2 text-sm underline underline-offset-4">
+        <Plus className="h-4 w-4" /> {addLabel}
+      </button>
+    </div>
+  );
+}
+
+function NumField({ label, value, onChange, step = "0.1", placeholder }: { label: string; value: string; onChange: (v: string) => void; step?: string; placeholder?: string | undefined }) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">{label}</span>
@@ -177,11 +214,11 @@ function NumField({ label, value, onChange, step = "0.1", placeholder }: { label
   );
 }
 
-function Row({ label, value, big }: { label: string; value: string; big?: boolean }) {
+function Row({ label, value, big, small }: { label: string; value: string; big?: boolean; small?: boolean }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-ink-foreground/10 pb-3">
       <dt className="text-sm text-ink-foreground/70">{label}</dt>
-      <dd className={big ? "display text-4xl" : "text-lg"}>{value}</dd>
+      <dd className={cn("text-right", big ? "display text-4xl" : small ? "text-sm text-ink-foreground/80" : "text-lg")}>{value}</dd>
     </div>
   );
 }

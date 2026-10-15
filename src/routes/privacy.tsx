@@ -10,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       <PageHero crumbs={[{ label: "Политика конфиденциальности" }]} title="Политика конфиденциальности" />
       <section className="container-x pb-24 max-w-3xl space-y-6 text-muted-foreground">
         <p className="rounded-sm border border-wood bg-card p-4 text-foreground">Черновик. Документ должен быть дополнен юридическими реквизитами и проверен юристом в соответствии с Законом РК «О персональных данных и их защите» до запуска сайта.</p>
-        <p>Оператор персональных данных: {SITE.legal.company}, {SITE.legal.bin}.</p>
+        <p>Оператор персональных данных: {SITE.legal.company ? `${SITE.legal.company}, ` : ""}БИН {SITE.legal.bin}, {SITE.address}.</p>
         <h2 className="display text-3xl text-foreground">Какие данные мы собираем</h2>
         <p>Имя, номер телефона, город, комментарий и параметры расчёта, которые вы указываете в формах на сайте.</p>
         <h2 className="display text-3xl text-foreground">Цели обработки</h2>
