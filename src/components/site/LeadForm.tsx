@@ -35,11 +35,13 @@ interface Props {
   submitLabel?: string;
   context?: Partial<Pick<LeadInput, "selected_product" | "estimated_area" | "estimated_budget" | "installation_requested">>;
   extraFields?: ExtraField[];
+  /** Готовый текст (например, параметры расчёта), добавляется в начало комментария заявки */
+  details?: string;
   className?: string;
   tone?: "light" | "card";
 }
 
-export function LeadForm({ type, source, title, submitLabel = "Отправить заявку", context, extraFields = [], className, tone = "card" }: Props) {
+export function LeadForm({ type, source, title, submitLabel = "Отправить заявку", context, extraFields = [], details, className, tone = "card" }: Props) {
   const submit = useServerFn(submitLead);
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -77,7 +79,7 @@ export function LeadForm({ type, source, title, submitLabel = "Отправит�
           phone,
           city: String(fd.get("city") ?? "Алматы"),
           lead_type: type,
-          message: [...extras, comment].filter(Boolean).join("\n") || undefined,
+          message: [details, ...extras, comment].filter(Boolean).join("\n").slice(0, 2000) || undefined,
           contact_method: (fd.get("contact_method") as "phone" | "whatsapp" | "telegram") || undefined,
           consent: true,
           lead_source: source,
