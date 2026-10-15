@@ -10,6 +10,7 @@ import { LeadForm } from "@/components/site/LeadForm";
 import { whatsappUrl, onWhatsappClick } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+import { ld, productSchema, ORIGIN } from "@/lib/schema";
 
 export const Route = createFileRoute("/catalog/$slug")({
   loader: ({ params }) => {
@@ -33,15 +34,15 @@ export const Route = createFileRoute("/catalog/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/catalog/${params.slug}` }],
-      scripts: [{
+      scripts: [ld(productSchema(p)), {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Главная", item: "/" },
-            { "@type": "ListItem", position: 2, name: "Каталог", item: "/catalog" },
-            { "@type": "ListItem", position: 3, name: p.name },
+            { "@type": "ListItem", position: 1, name: "Главная", item: `${ORIGIN}/` },
+            { "@type": "ListItem", position: 2, name: "Каталог", item: `${ORIGIN}/catalog` },
+            { "@type": "ListItem", position: 3, name: p.name, item: `${ORIGIN}/catalog/${p.slug}` },
           ],
         }),
       }],

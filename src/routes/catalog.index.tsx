@@ -8,17 +8,20 @@ import { PageHero, ProductCard } from "@/components/site/Blocks";
 import { fieldCls } from "@/components/site/LeadForm";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { ld, catalogListSchema } from "@/lib/schema";
 
 const search = z.object({ category: z.string().optional() });
 
 export const Route = createFileRoute("/catalog/")({
   validateSearch: (s) => search.parse(s),
-  head: () =>
-    seo({
+  head: () => ({
+    ...seo({
       title: "Каталог декоративных стеновых панелей — WALLERA Алматы",
       description: "Каталог бамбуковых панелей: под дерево, камень, бетон, текстурные и тёмные коллекции. Фильтры, поиск и расчёт для вашей стены.",
       path: "/catalog",
     }),
+    scripts: [ld(catalogListSchema(PRODUCTS))],
+  }),
   component: Catalog,
 });
 
