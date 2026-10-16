@@ -1,4 +1,5 @@
 import type { ImageKey } from "./images";
+import { PANEL_MODELS } from "@/config/site";
 
 export type PricingUnit = "m2" | "sheet";
 export type StockStatus = "on_request" | "in_stock" | "preorder";
@@ -45,7 +46,7 @@ const base = {
   thickness: null,
   weight: null,
   price: null,
-  pricing_unit: "m2" as PricingUnit,
+  pricing_unit: "sheet" as PricingUnit,
   stock_status: "on_request" as StockStatus,
   technical_specifications: pendingSpecs,
   installation_notes: install,
@@ -55,6 +56,21 @@ const base = {
 };
 
 export const PRODUCTS: Product[] = [
+  {
+    ...base,
+    id: "alfix", slug: "alfix", name: "Стеновые панели Alfix",
+    collection: "Предложение Alfix", category: "supplier",
+    description: "Стеновые панели поставщика Alfix: фактуры дерева, камня, текстиля, однотонные и металлик. Согласованная цена за лист; конкретную фактуру и наличие подберём при заказе. Клей, монтаж и доставка оплачиваются отдельно.",
+    images: ["samples"], colour: "По выбранной фактуре", style: "По проекту",
+    dimensions: PANEL_MODELS[0]?.sheet ?? null,
+    price: PANEL_MODELS[0]?.sheetPrice ?? null,
+    technical_specifications: [
+      { label: "Размер листа", value: "1 200 × 2 900 мм" },
+      { label: "Площадь листа", value: "3,48 м²" },
+      { label: "Толщина и состав", value: "Уточняются для выбранной фактуры" },
+    ],
+    placeholder: false, featured: true,
+  },
   { ...base, id: "p1", slug: "nordic-light", name: "Nordic Light", collection: "Светлое дерево", category: "wood", description: "Светлая древесная фактура для спокойных скандинавских интерьеров.", images: ["hero", "samples"], colour: "Светлый", style: "Сканди", featured: true },
   { ...base, id: "p2", slug: "natural-oak", name: "Natural Oak", collection: "Натуральный дуб", category: "wood", description: "Тёплый оттенок дуба с выразительным рельефом ламелей.", images: ["bedroom", "samples"], colour: "Натуральный", style: "Классика", featured: true },
   { ...base, id: "p3", slug: "walnut-line", name: "Walnut Line", collection: "Орех", category: "wood", description: "Глубокий ореховый тон для акцентных стен и ТВ-зон.", images: ["after", "samples"], colour: "Тёмный", style: "Современный", featured: true },

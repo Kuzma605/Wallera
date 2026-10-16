@@ -6,7 +6,7 @@ import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/calculator")({
   validateSearch: (s) => z.object({ product: z.string().optional() }).parse(s),
-  head: () => seo({ title: "Калькулятор стеновых панелей — расчёт площади | WALLERA", description: "Рассчитайте площадь стены и количество декоративных панелей с учётом проёмов и запаса. Получите точный расчёт стоимости в Алматы.", path: "/calculator" }),
+  head: () => seo({ title: "Калькулятор панелей Alfix по 7 500 ₸ за лист | WALLERA", description: "Расчёт панелей Alfix: лист 1 200 × 2 900 мм по 7 500 ₸. Количество целых листов с учётом проёмов и запаса. Монтаж и доставка отдельно.", path: "/calculator" }),
   component: CalcPage,
 });
 
@@ -14,7 +14,7 @@ function CalcPage() {
   const { product } = Route.useSearch();
   return (
     <>
-      <PageHero crumbs={[{ label: "Калькулятор" }]} eyebrow="Калькулятор" title="Рассчитайте вашу стену" text="Укажите размеры стен и проёмов. Расчёт: площадь стен − проёмы, плюс запас на подрезку." />
+      <PageHero crumbs={[{ label: "Калькулятор" }]} eyebrow="Калькулятор Alfix" title="Рассчитайте вашу стену" text="Панели Alfix: 7 500 ₸ за лист 1 200 × 2 900 мм. Укажите размеры стен и проёмов — рассчитаем целые листы с запасом на подрезку. Монтаж, клей и доставка отдельно." />
       <section className="container-x pb-24">
         <Calculator initialProduct={product ?? ""} />
       </section>

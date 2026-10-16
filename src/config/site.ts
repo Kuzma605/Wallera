@@ -47,45 +47,23 @@ export interface PanelModel {
   thickness: number | null;
   /** Цена за лист, ₸. null = не подтверждена */
   sheetPrice: number | null;
-  /** Опубликованная цена «от», только для справки (не участвует в расчёте) */
-  priceFrom?: number;
   source: string;
   priceNote: string;
 }
 
 /**
  * Модели для калькулятора — ЕДИНСТВЕННОЕ место с ценами панелей.
- * Это публичные ориентиры сторонних поставщиков, не закупочные цены WALLERA.
+ * Подтверждённая пользователем цена предложения Alfix.
  */
 export const PANEL_MODELS: PanelModel[] = [
   {
-    id: "bambuco",
-    name: "Гибкая декоративная панель Bambuco",
-    sheet: { width: 1220, height: 3000 },
-    thickness: 5,
-    sheetPrice: 15790,
-    source: "https://bambuco.kz/",
-    priceNote: "Цена стороннего поставщика; наличие и окончательная стоимость подтверждаются перед заказом.",
-  },
-  {
-    id: "intersnab",
-    name: "Бамбуковые панели ИнтерСНАБгрупп",
-    sheet: null,
+    id: "alfix",
+    name: "Стеновые панели Alfix",
+    sheet: { width: 1200, height: 2900 },
     thickness: null,
-    sheetPrice: null,
-    priceFrom: 9800,
-    source: "https://intersnab.com.kz/bambukovye-paneli",
-    priceNote: "Требует уточнения размеров, модели и актуальной цены.",
-  },
-  {
-    id: "bamboo-decor",
-    name: "Bamboo Decor",
-    sheet: { width: 1220, height: 2810 },
-    thickness: null,
-    sheetPrice: null,
-    priceFrom: 8490,
-    source: "https://www.olx.kz/d/obyavlenie/bambukovye-paneli-dlya-sten-v-spalnyu-luvery-sklad-v-almaty-IDraFE4.html",
-    priceNote: "Цена «от 8 490 ₸ за лист» из объявления, требует подтверждения продавцом.",
+    sheetPrice: 7500,
+    source: "https://alfix.kz/",
+    priceNote: "Согласованная цена — 7 500 ₸ за лист Alfix. Размер 1 200 × 2 900 мм указан на сайте поставщика. Фактура и наличие подтверждаются перед заказом; клей, монтаж и доставка рассчитываются отдельно.",
   },
 ];
 
