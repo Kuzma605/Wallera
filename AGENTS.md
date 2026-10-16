@@ -14,3 +14,4 @@
 - Images are referenced only via src/data/images.ts registry. Why: swap concept renders for real photos without touching components.
 - Leads are inserted only through the `submitLead` server function with the admin client; the leads table has RLS and no anon/authenticated grants. Why: never expose private leads.
 - Unverified prices are `null`; UI must show "Цена уточняется" and the calculator must not show costs. Why: no fabricated pricing.
+- Confirmed supplier offers are separate catalog products referencing PANEL_MODELS for sheet dimensions and prices; concept cards keep null prices. Why: avoid pricing unverified textures as supplier stock.

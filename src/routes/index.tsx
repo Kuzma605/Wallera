@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { IMG } from "@/data/images";
 import { FAQ } from "@/data/content";
+import { PANEL_MODELS, formatPrice } from "@/config/site";
 import { seo } from "@/lib/seo";
 import { ld, organizationSchema, websiteSchema } from "@/lib/schema";
 import { Calculator } from "@/components/site/Calculator";
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...seo({
       title: "WALLERA — декоративные стеновые панели в Алматы",
-      description: "Бамбуковые декоративные панели для стен с монтажом под ключ в Алматы. Подберём дизайн, рассчитаем стоимость и преобразим интерьер без масштабного ремонта.",
+      description: "WALLERA: стеновые панели Alfix по 7 500 ₸ за лист 1 200 × 2 900 мм в Алматы. Подбор фактуры и расчёт панелей. Монтаж и доставка рассчитываются отдельно.",
       path: "/",
     }),
     scripts: [ld(organizationSchema()), ld(websiteSchema())],
@@ -45,7 +46,11 @@ function Home() {
             Новая стена.<br />Новый интерьер.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-foreground/85 fade-up">
-            Декоративные панели для стильного интерьера без масштабного ремонта. Подберём дизайн, рассчитаем стоимость и поможем с монтажом.
+            Панели Alfix для вашего интерьера. Подберём фактуру, рассчитаем количество листов и поможем с монтажом.
+          </p>
+          <p className="mt-5 text-2xl font-semibold text-ink-foreground">
+            {PANEL_MODELS[0]?.sheetPrice != null ? formatPrice(PANEL_MODELS[0].sheetPrice) : "Цена уточняется"} за лист
+            <span className="mt-1 block text-sm font-normal text-ink-foreground/80">1 200 × 2 900 мм · монтаж и доставка отдельно</span>
           </p>
           <div className="mt-8 flex flex-wrap gap-3 fade-up">
             <Button asChild variant="hero" size="lg"><Link to="/calculator">Рассчитать стоимость</Link></Button>
@@ -91,7 +96,7 @@ function Home() {
       {/* COLLECTIONS */}
       <section className="container-x pb-20 md:pb-32">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Коллекция" title="Кураторская подборка фактур" text="Дерево, камень, бетон и тёмные графичные поверхности — без перегруженного каталога." />
+          <SectionHead eyebrow="Коллекция" title="Панели Alfix и идеи для интерьера" text="Предложение Alfix — 7 500 ₸ за лист. Остальные карточки — концепты для подбора стиля; соответствие фактурам поставщика уточним при заказе." />
           <Link to="/catalog" className="text-sm underline underline-offset-4">Весь каталог</Link>
         </div>
         <FeaturedProducts />

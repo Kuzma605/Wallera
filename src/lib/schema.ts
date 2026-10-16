@@ -45,7 +45,15 @@ export function productSchema(p: Product) {
     brand: { "@type": "Brand", name: SITE.name },
     category: `Декоративные стеновые панели — ${p.collection}`,
     color: p.colour,
-    manufacturer: { "@id": ORG_ID },
+    ...(!p.placeholder && p.price != null ? {
+      offers: {
+        "@type": "Offer",
+        url: `${ORIGIN}/catalog/${p.slug}`,
+        priceCurrency: "KZT",
+        price: p.price,
+        seller: { "@id": ORG_ID },
+      },
+    } : {}),
   };
 }
 

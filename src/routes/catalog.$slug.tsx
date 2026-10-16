@@ -22,7 +22,7 @@ export const Route = createFileRoute("/catalog/$slug")({
     const p = loaderData?.product;
     if (!p) return { meta: [{ title: "Товар недоступен — WALLERA" }, { name: "robots", content: "noindex" }] };
     const title = `${p.name} — ${p.collection} | Стеновые панели WALLERA`;
-    const description = `${p.description} Декоративная панель ${p.name} из коллекции «${p.collection}». Расчёт и монтаж в Алматы.`;
+    const description = `${p.description}${p.price != null ? ` ${formatPrice(p.price)} за лист.` : ""} Расчёт и монтаж в Алматы.`;
     return {
       meta: [
         { title },
@@ -88,7 +88,7 @@ function ProductPage() {
         <div>
           <div className="eyebrow">{p.collection}</div>
           <h1 className="display mt-3 text-5xl md:text-6xl">{p.name}</h1>
-          {p.placeholder && <p className="mt-2 text-xs uppercase tracking-wider text-olive">Образец карточки — данные уточняются</p>}
+          {p.placeholder && <p className="mt-2 text-xs uppercase tracking-wider text-olive">Концепт интерьера — соответствие фактурам Alfix уточняется</p>}
           <p className="mt-6 text-lg text-muted-foreground">{p.description}</p>
           <div className="mt-8 border-y border-border py-6">
             <div className="text-2xl">{p.price != null ? formatPrice(p.price) : "Цена уточняется"}</div>
