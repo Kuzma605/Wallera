@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { seo } from "@/lib/seo";
 import { IMG } from "@/data/images";
 import { getProduct } from "@/data/products";
+import { formatPrice } from "@/config/site";
 import { recommendPanels } from "@/lib/advisor.functions";
 import type { AdvisorResult } from "@/lib/advisor.server";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -25,7 +26,9 @@ async function resize(file: File): Promise<string> {
   const c = document.createElement("canvas");
   c.width = Math.round(bmp.width * scale);
   c.height = Math.round(bmp.height * scale);
-  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("Не удалось обработать фото");
+  ctx.drawImage(bmp, 0, 0, c.width, c.height);
   return c.toDataURL("image/jpeg", 0.85);
 }
 
@@ -92,13 +95,14 @@ function AdvisorPage() {
                   <div className="space-y-4">
                     <div className="eyebrow">Рекомендуем</div>
                     {res.recommendations.map((r) => {
-                      const p = getProduct(r.slug)!;
+                      const p = getProduct(r.slug);
+                      if (!p) return null;
                       return (
                         <div key={r.slug} className="grid grid-cols-[96px_1fr] gap-4 border-t border-border pt-4">
-                          <img src={IMG[p.images[0]!]} alt={p.name} className="aspect-square w-24 rounded-sm object-cover" />
+                          <img src={IMG[p.images[0] ?? "samples"]} alt={p.name} className="aspect-square w-24 rounded-sm object-cover" />
                           <div>
                             <Link to="/catalog/$slug" params={{ slug: p.slug }} className="display text-2xl underline-offset-4 hover:underline">{p.name}</Link>
-                            <p className="text-xs text-muted-foreground">{p.collection} · Цена уточняется</p>
+                            <p className="text-xs text-muted-foreground">{p.collection} · {p.price != null ? `${formatPrice(p.price)} за лист` : "Концепт — цена уточняется"}</p>
                             <p className="mt-2 text-sm">{r.reason}</p>
                             <p className="mt-1 text-sm text-muted-foreground">Где: {r.placement}</p>
                           </div>
