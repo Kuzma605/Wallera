@@ -34,7 +34,13 @@ export function websiteSchema() {
   return { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: ORIGIN, inLanguage: "ru", publisher: { "@id": ORG_ID } };
 }
 
+/**
+ * Product JSON-LD. Returns null for concept cards without a confirmed price:
+ * Google flags Product markup without offers/review/aggregateRating as an error,
+ * and we never fabricate reviews or prices.
+ */
 export function productSchema(p: Product) {
+  if (p.placeholder || p.price == null) return null;
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -45,15 +51,15 @@ export function productSchema(p: Product) {
     brand: { "@type": "Brand", name: SITE.name },
     category: `Декоративные стеновые панели — ${p.collection}`,
     color: p.colour,
-    ...(!p.placeholder && p.price != null ? {
-      offers: {
-        "@type": "Offer",
-        url: `${ORIGIN}/catalog/${p.slug}`,
-        priceCurrency: "KZT",
-        price: p.price,
-        seller: { "@id": ORG_ID },
-      },
-    } : {}),
+    offers: {
+      "@type": "Offer",
+      url: `${ORIGIN}/catalog/${p.slug}`,
+      priceCurrency: "KZT",
+      price: p.price,
+      itemCondition: "https://schema.org/NewCondition",
+      availability: "https://schema.org/InStock",
+      seller: { "@id": ORG_ID },
+    },
   };
 }
 

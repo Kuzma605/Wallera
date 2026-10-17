@@ -34,18 +34,21 @@ export const Route = createFileRoute("/catalog/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/catalog/${params.slug}` }],
-      scripts: [ld(productSchema(p)), {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Главная", item: `${ORIGIN}/` },
-            { "@type": "ListItem", position: 2, name: "Каталог", item: `${ORIGIN}/catalog` },
-            { "@type": "ListItem", position: 3, name: p.name, item: `${ORIGIN}/catalog/${p.slug}` },
-          ],
-        }),
-      }],
+      scripts: [
+        ...(productSchema(p) ? [ld(productSchema(p)!)] : []),
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Главная", item: `${ORIGIN}/` },
+              { "@type": "ListItem", position: 2, name: "Каталог", item: `${ORIGIN}/catalog` },
+              { "@type": "ListItem", position: 3, name: p.name, item: `${ORIGIN}/catalog/${p.slug}` },
+            ],
+          }),
+        },
+      ],
     };
   },
   notFoundComponent: () => (
