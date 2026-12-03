@@ -31,25 +31,38 @@ export type LeadInput = z.input<typeof LeadSchema>;
 export const submitLead = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => LeadSchema.parse(d))
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const {
+      recentLeadCount,
+      saveLeadToSupabase,
+      sendLeadToTelegram,
+      telegramConfigured,
+      supabaseConfigured,
+    } = await import("./leads.server");
     const { website: _hp, ...row } = data;
 
-    // basic rate limit: max 3 submissions per phone in 10 minutes
-    const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
-    const { count } = await supabaseAdmin
-      .from("leads")
-      .select("id", { count: "exact", head: true })
-      .eq("phone", row.phone)
-      .gte("created_at", since);
-    if ((count ?? 0) >= 3) {
+    // basic rate limit: max 3 submissions per phone in 10 minutes (when storage is configured)
+    if ((await recentLeadCount(row.phone)) >= 3) {
       throw new Error("Слишком много заявок. Попробуйте позже или напишите нам в WhatsApp.");
     }
 
-    const clean = Object.fromEntries(Object.entries(row).filter(([, v]) => v !== undefined)) as typeof row & { name: string; phone: string; lead_type: string };
-    const { error } = await supabaseAdmin.from("leads").insert({ ...clean, status: "new" } as never);
-    if (error) {
-      console.error("lead insert failed", error.message);
-      throw new Error("Не удалось отправить заявку");
+    const clean = Object.fromEntries(
+      Object.entries(row).filter(([, v]) => v !== undefined && v !== ""),
+    ) as typeof row;
+
+    if (!telegramConfigured() && !supabaseConfigured()) {
+      console.error(
+        "lead delivery is not configured: set TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID or SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY",
+      );
+      throw new Error("Не удалось отправить заявку. Напишите нам в WhatsApp.");
+    }
+
+    // Deliver to every configured channel; the lead counts as accepted if at least one succeeded.
+    const [saved, notified] = await Promise.all([
+      saveLeadToSupabase(clean),
+      sendLeadToTelegram(clean),
+    ]);
+    if (!saved && !notified) {
+      throw new Error("Не удалось отправить заявку. Напишите нам в WhatsApp.");
     }
     return { ok: true as const };
   });

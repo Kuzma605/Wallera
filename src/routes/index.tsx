@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { IMG } from "@/data/images";
 import { FAQ } from "@/data/content";
 import { PANEL_MODELS, formatPrice } from "@/config/site";
-import { seo } from "@/lib/seo";
+import { seo, faqSchema } from "@/lib/seo";
 import { ld, organizationSchema, websiteSchema } from "@/lib/schema";
 import { Calculator } from "@/components/site/Calculator";
 import { LeadForm } from "@/components/site/LeadForm";
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       description: "WALLERA: стеновые панели Alfix по 7 500 ₸ за лист 1 200 × 2 900 мм в Алматы. Подбор фактуры и расчёт панелей. Монтаж и доставка рассчитываются отдельно.",
       path: "/",
     }),
-    scripts: [ld(organizationSchema()), ld(websiteSchema())],
+    scripts: [ld(organizationSchema()), ld(websiteSchema()), ld(faqSchema(FAQ))],
   }),
   component: Home,
 });

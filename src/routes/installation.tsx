@@ -2,10 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, HowItWorks, FaqList, SectionHead } from "@/components/site/Blocks";
 import { LeadForm } from "@/components/site/LeadForm";
 import { FAQ } from "@/data/content";
-import { seo } from "@/lib/seo";
+import { seo, faqSchema, breadcrumbSchema } from "@/lib/seo";
+import { ld } from "@/lib/schema";
+
+const INSTALL_FAQ = FAQ.filter((f) => /монтаж|самостоятельно|неровные/i.test(f.q));
 
 export const Route = createFileRoute("/installation")({
-  head: () => seo({ title: "Монтаж стеновых панелей под ключ в Алматы — WALLERA", description: "Стеновые панели с монтажом: замер, расчёт, поставка и установка декоративных панелей в Алматы.", path: "/installation" }),
+  head: () => ({
+    ...seo({ title: "Монтаж стеновых панелей под ключ в Алматы — WALLERA", description: "Стеновые панели с монтажом: замер, расчёт, поставка и установка декоративных панелей в Алматы.", path: "/installation" }),
+    scripts: [ld(faqSchema(INSTALL_FAQ)), ld(breadcrumbSchema([["Монтаж", "/installation"]]))],
+  }),
   component: Installation,
 });
 
@@ -39,7 +45,7 @@ function Installation() {
           <LeadForm type="installation" source="installation" context={{ installation_requested: true }} extraFields={[{ name: "area", label: "Примерная площадь, м²", type: "number" }]} />
         </div>
       </section>
-      <section className="container-x section-y"><FaqList items={FAQ.filter((f) => /монтаж|самостоятельно|неровные/i.test(f.q))} /></section>
+      <section className="container-x section-y"><FaqList items={INSTALL_FAQ} /></section>
     </>
   );
 }

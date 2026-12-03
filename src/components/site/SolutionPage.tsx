@@ -3,11 +3,16 @@ import { Button } from "@/components/ui/button";
 import { getSolution, SOLUTIONS, type Solution } from "@/data/content";
 import { PageHero, FeaturedProducts, HowItWorks, FinalCta, SectionHead } from "./Blocks";
 import { LeadForm } from "./LeadForm";
-import { seo } from "@/lib/seo";
+import { seo, breadcrumbSchema } from "@/lib/seo";
+import { ld } from "@/lib/schema";
+import { IMG } from "@/data/images";
 
 export const solutionHead = (slug: Solution["slug"]) => () => {
   const s = getSolution(slug);
-  return seo({ title: s.seoTitle, description: s.seoDescription, path: `/solutions/${slug}` });
+  return {
+    ...seo({ title: s.seoTitle, description: s.seoDescription, path: `/solutions/${slug}`, image: IMG[s.image] }),
+    scripts: [ld(breadcrumbSchema([["Решения", "/solutions"], [s.title, `/solutions/${slug}`]]))],
+  };
 };
 
 export function SolutionPage({ slug }: { slug: Solution["slug"] }) {

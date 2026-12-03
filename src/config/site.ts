@@ -22,6 +22,12 @@ export const SITE = {
     company: null as string | null,
     bin: "090740010444",
   },
+  /** Коды подтверждения для панелей вебмастеров. yandex: null → тег не выводится. */
+  verification: {
+    google: "GmOnzzNymQiMORkvSDsr816N_F_97LYKt_NZV9YP7d8",
+    /** Вставьте код из Яндекс Вебмастера (Настройки → Права доступа → мета-тег) */
+    yandex: null as string | null,
+  },
   defaultLocale: "ru" as const,
   locales: ["ru"] as const, // kk, en — planned
 };

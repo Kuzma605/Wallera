@@ -11,7 +11,7 @@ import logoAsset from "@/assets/wallera-logo.png.asset.json";
 export const NAV = [
   { to: "/catalog", label: "Каталог" },
   { to: "/solutions", label: "Решения" },
-  { to: "/ai-advisor", label: "AI-подбор" },
+  { to: "/ai-advisor", label: "Подбор по фото" },
   { to: "/inspiration", label: "Наши работы" },
   { to: "/installation", label: "Монтаж" },
   { to: "/designers", label: "Дизайнерам" },
