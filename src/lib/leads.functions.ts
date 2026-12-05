@@ -42,7 +42,7 @@ export const submitLead = createServerFn({ method: "POST" })
 
     // basic rate limit: max 3 submissions per phone in 10 minutes (when storage is configured)
     if ((await recentLeadCount(row.phone)) >= 3) {
-      throw new Error("Слишком много заявок. Попробуйте позже или напишите нам в WhatsApp.");
+      throw new Error("Слишком много заявок за последние минуты");
     }
 
     const clean = Object.fromEntries(
@@ -53,7 +53,7 @@ export const submitLead = createServerFn({ method: "POST" })
       console.error(
         "lead delivery is not configured: set TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID or SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY",
       );
-      throw new Error("Не удалось отправить заявку. Напишите нам в WhatsApp.");
+      throw new Error("Не удалось отправить заявку");
     }
 
     // Deliver to every configured channel; the lead counts as accepted if at least one succeeded.
@@ -62,7 +62,7 @@ export const submitLead = createServerFn({ method: "POST" })
       sendLeadToTelegram(clean),
     ]);
     if (!saved && !notified) {
-      throw new Error("Не удалось отправить заявку. Напишите нам в WhatsApp.");
+      throw new Error("Не удалось отправить заявку");
     }
     return { ok: true as const };
   });

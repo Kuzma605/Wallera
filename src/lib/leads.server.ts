@@ -9,6 +9,8 @@
  *   SUPABASE_SERVICE_ROLE_KEY  — secret, service role / sb_secret_ key (optional)
  */
 
+import { readEnv } from "./runtime-env";
+
 export type LeadRow = {
   name: string;
   phone: string;
@@ -35,10 +37,7 @@ const LEAD_TYPE_LABELS: Record<string, string> = {
   commercial: "Бизнес",
 };
 
-const env = (k: string) => {
-  const v = process.env[k];
-  return v && v.trim() ? v.trim() : undefined;
-};
+const env = readEnv;
 
 export const telegramConfigured = () =>
   Boolean(env("TELEGRAM_BOT_TOKEN") && env("TELEGRAM_CHAT_ID"));
@@ -92,7 +91,11 @@ export async function sendLeadToTelegram(l: LeadRow): Promise<boolean> {
             disable_web_page_preview: true,
           }),
         });
-        if (!res.ok) console.error("telegram send failed", res.status);
+        if (!res.ok) {
+          const info = (await res.json().catch(() => null)) as { description?: string } | null;
+          // description is Telegram's reason, e.g. "Bad Request: chat not found"; never log the token
+          console.error("telegram send failed", res.status, info?.description ?? "");
+        }
         return res.ok;
       } catch (e) {
         console.error("telegram send error", (e as Error).message);
