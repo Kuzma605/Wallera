@@ -20,6 +20,7 @@ import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as InstallationRouteImport } from './routes/installation'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiLeadsStatusRouteImport } from './routes/api.leads-status'
 import { Route as CatalogIndexRouteImport } from './routes/catalog.index'
 import { Route as CatalogSlugRouteImport } from './routes/catalog.$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
@@ -83,6 +84,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLeadsStatusRoute = ApiLeadsStatusRouteImport.update({
+  id: '/api/leads-status',
+  path: '/api/leads-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogIndexRoute = CatalogIndexRouteImport.update({
   id: '/catalog/',
   path: '/catalog/',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/installation': typeof InstallationRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/installation': typeof InstallationRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/installation': typeof InstallationRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/installation'
     | '/privacy'
     | '/sitemap.xml'
+    | '/api/leads-status'
     | '/catalog/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/installation'
     | '/privacy'
     | '/sitemap.xml'
+    | '/api/leads-status'
     | '/catalog/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/installation'
     | '/privacy'
     | '/sitemap.xml'
+    | '/api/leads-status'
     | '/catalog/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
@@ -255,6 +267,7 @@ export interface RootRouteChildren {
   InstallationRoute: typeof InstallationRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiLeadsStatusRoute: typeof ApiLeadsStatusRoute
   CatalogSlugRoute: typeof CatalogSlugRoute
   SolutionsBedroomRoute: typeof SolutionsBedroomRoute
   SolutionsCommercialRoute: typeof SolutionsCommercialRoute
@@ -343,6 +356,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/leads-status': {
+      id: '/api/leads-status'
+      path: '/api/leads-status'
+      fullPath: '/api/leads-status'
+      preLoaderRoute: typeof ApiLeadsStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalog/': {
       id: '/catalog/'
       path: '/catalog'
@@ -407,6 +427,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallationRoute: InstallationRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiLeadsStatusRoute: ApiLeadsStatusRoute,
   CatalogSlugRoute: CatalogSlugRoute,
   SolutionsBedroomRoute: SolutionsBedroomRoute,
   SolutionsCommercialRoute: SolutionsCommercialRoute,

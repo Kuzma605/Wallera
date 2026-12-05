@@ -1,5 +1,4 @@
 import { SITE } from "@/config/site";
-import logo from "@/assets/wallera-logo.png.asset.json";
 import { IMG } from "@/data/images";
 import type { Product } from "@/data/products";
 
@@ -17,15 +16,14 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: SITE.name,
     url: ORIGIN,
-    logo: abs(logo.url),
-    image: abs(logo.url),
+    logo: abs("/logo.png"),
+    image: abs("/logo.png"),
     description: "Декоративные стеновые панели и монтаж под ключ в Алматы.",
-    telephone: "+77473170880",
-    email: SITE.email,
+    telephone: SITE.phoneHref.replace("tel:", ""),
     address: { "@type": "PostalAddress", streetAddress: "проспект Аль-Фараби, 15, БЦ «Нурлы Тау», блок 4В, офис 1602", addressLocality: "Алматы", addressCountry: "KZ" },
     taxID: SITE.legal.bin,
     areaServed: { "@type": "City", name: "Алматы" },
-    contactPoint: [{ "@type": "ContactPoint", telephone: "+77473170880", contactType: "customer service", areaServed: "KZ", availableLanguage: ["ru"] }],
+    contactPoint: [{ "@type": "ContactPoint", telephone: SITE.phoneHref.replace("tel:", ""), contactType: "customer service", areaServed: "KZ", availableLanguage: ["ru"] }],
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

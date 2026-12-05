@@ -11,6 +11,7 @@ import { whatsappUrl, onWhatsappClick } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { ld, productSchema, ORIGIN } from "@/lib/schema";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/catalog/$slug")({
   loader: ({ params }) => {
@@ -24,16 +25,7 @@ export const Route = createFileRoute("/catalog/$slug")({
     const title = `${p.name} — ${p.collection} | Стеновые панели WALLERA`;
     const description = `${p.description}${p.price != null ? ` ${formatPrice(p.price)} за лист.` : ""} Расчёт и монтаж в Алматы.`;
     return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "product" },
-        { property: "og:url", content: `/catalog/${params.slug}` },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-      links: [{ rel: "canonical", href: `/catalog/${params.slug}` }],
+      ...seo({ title, description, path: `/catalog/${params.slug}`, type: "product", image: IMG[p.images[0] ?? "samples"] }),
       scripts: [
         ...(productSchema(p) ? [ld(productSchema(p)!)] : []),
         {
@@ -82,7 +74,7 @@ function ProductPage() {
           <div className="mt-3 flex gap-3">
             {p.images.map((k, i) => (
               <button key={k} onClick={() => setImg(i)} aria-label={`Фото ${i + 1}`} className={cn("h-20 w-24 overflow-hidden rounded-sm border-2", i === img ? "border-foreground" : "border-transparent")}>
-                <img src={IMG[k]} alt="" className="h-full w-full object-cover" loading="lazy" width={96} height={80} />
+                <img src={IMG[k]} alt={`${p.name} — фото ${i + 1}`} className="h-full w-full object-cover" loading="lazy" width={96} height={80} />
               </button>
             ))}
           </div>

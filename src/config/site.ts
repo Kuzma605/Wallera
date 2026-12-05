@@ -6,11 +6,10 @@ export const SITE = {
   name: "WALLERA",
   city: "Алматы",
   /** Номер WhatsApp в международном формате без + и пробелов */
-  whatsappNumber: "77473170880",
+  whatsappNumber: "77076846183",
   whatsappIsPlaceholder: false,
-  phoneDisplay: "+7 (747) 317-08-80",
-  phoneHref: "tel:+77473170880",
-  email: "info@wallera.company",
+  phoneDisplay: "+7 (707) 684-61-83",
+  phoneHref: "tel:+77076846183",
   /** PLACEHOLDER */
   instagram: "https://instagram.com/",
   /** Подтверждено пользователем 15.10.2026 */
@@ -21,6 +20,12 @@ export const SITE = {
     /** null = название юрлица не подтверждено → не показывается */
     company: null as string | null,
     bin: "090740010444",
+  },
+  /** Коды подтверждения для панелей вебмастеров. yandex: null → тег не выводится. */
+  verification: {
+    google: "GmOnzzNymQiMORkvSDsr816N_F_97LYKt_NZV9YP7d8",
+    /** Вставьте код из Яндекс Вебмастера (Настройки → Права доступа → мета-тег) */
+    yandex: null as string | null,
   },
   defaultLocale: "ru" as const,
   locales: ["ru"] as const, // kk, en — planned

@@ -2,10 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero, SectionHead, FaqList } from "@/components/site/Blocks";
 import { LeadForm } from "@/components/site/LeadForm";
-import { seo } from "@/lib/seo";
+import { seo, faqSchema, breadcrumbSchema } from "@/lib/seo";
+import { ld } from "@/lib/schema";
+
+const DESIGNER_FAQ = [
+          { q: "Есть ли агентское вознаграждение?", a: "Условия сотрудничества находятся в разработке и будут обсуждаться индивидуально." },
+          { q: "Можно ли получить спецификации для проекта?", a: "Да, по запросу — в объёме, подтверждённом поставщиком для конкретной модели." },
+          { q: "Помогаете ли с расчётом по чертежам?", a: "Да, пришлите развёртки стен — подготовим расчёт количества." },
+        ];
 
 export const Route = createFileRoute("/designers")({
-  head: () => seo({ title: "Панели для дизайнеров интерьера и архитекторов — WALLERA", description: "Партнёрская программа для дизайнеров: образцы, спецификации, расчёты по проекту и персональный менеджер.", path: "/designers" }),
+  head: () => ({
+    ...seo({ title: "Панели для дизайнеров интерьера и архитекторов — WALLERA", description: "Партнёрская программа для дизайнеров: образцы, спецификации, расчёты по проекту и персональный менеджер.", path: "/designers" }),
+    scripts: [ld(faqSchema(DESIGNER_FAQ)), ld(breadcrumbSchema([["Дизайнерам", "/designers"]]))],
+  }),
   component: Designers,
 });
 
@@ -42,11 +52,7 @@ function Designers() {
         <LeadForm type="sample" source="designers_samples" submitLabel="Запросить образцы" />
       </section>
       <section className="container-x pb-24">
-        <FaqList items={[
-          { q: "Есть ли агентское вознаграждение?", a: "Условия сотрудничества находятся в разработке и будут обсуждаться индивидуально." },
-          { q: "Можно ли получить спецификации для проекта?", a: "Да, по запросу — в объёме, подтверждённом поставщиком для конкретной модели." },
-          { q: "Помогаете ли с расчётом по чертежам?", a: "Да, пришлите развёртки стен — подготовим расчёт количества." },
-        ]} />
+        <FaqList items={DESIGNER_FAQ} />
       </section>
     </>
   );
