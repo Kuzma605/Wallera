@@ -6,10 +6,10 @@ export const SITE = {
   name: "WALLERA",
   city: "Алматы",
   /** Номер WhatsApp в международном формате без + и пробелов */
-  whatsappNumber: "77473170880",
+  whatsappNumber: "77076846183",
   whatsappIsPlaceholder: false,
-  phoneDisplay: "+7 (747) 317-08-80",
-  phoneHref: "tel:+77473170880",
+  phoneDisplay: "+7 (707) 684-61-83",
+  phoneHref: "tel:+77076846183",
   email: "info@wallera.company",
   /** PLACEHOLDER */
   instagram: "https://instagram.com/",
