@@ -5,5 +5,7 @@
   "name": "wallera",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Keep variables added in the dashboard (e.g. TELEGRAM_CHAT_ID) when a Git build redeploys.
+  "keep_vars": true
 }
