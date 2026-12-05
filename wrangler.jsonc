@@ -7,5 +7,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   // Keep variables added in the dashboard (e.g. TELEGRAM_CHAT_ID) when a Git build redeploys.
-  "keep_vars": true
+  "keep_vars": true,
+  // Serve .html files as-is (no 307 to the extensionless URL): needed for Yandex/Google verification files.
+  "assets": { "html_handling": "none" }
 }
