@@ -16,8 +16,8 @@ export const Route = createFileRoute("/catalog/")({
   validateSearch: (s) => search.parse(s),
   head: () => ({
     ...seo({
-      title: "Каталог декоративных стеновых панелей — WALLERA Алматы",
-      description: "Стеновые панели Alfix по 7 500 ₸ за лист 1 200 × 2 900 мм в Алматы. Предложение WALLERA и концепты фактур для подбора интерьера.",
+      title: "Каталог стеновых панелей в Алматы: бамбуковые WPC, SPC, гибкий камень, рейки — WALLERA",
+      description: "Бамбуковые панели WPC 5–18 мм, SPC-плитка для ванной, гибкие панели под травертин, рейки, HD-печать, негорючие панели A1 и прозрачные LED-экраны. Панели Alfix — 7 500 ₸ за лист. Расчёт и монтаж в Алматы.",
       path: "/catalog",
     }),
     scripts: [ld(catalogListSchema(PRODUCTS))],
@@ -32,7 +32,7 @@ function Catalog() {
   const [colour, setColour] = useState("");
   const [style, setStyle] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
-  const [sort, setSort] = useState("name");
+  const [sort, setSort] = useState("default");
   const [view, setView] = useState<"grid" | "list">("grid");
 
   const items = useMemo(() => {
@@ -45,6 +45,7 @@ function Catalog() {
         (!style || p.style === style) &&
         (!mp || (p.price != null && p.price <= mp)),
     );
+    if (sort === "default") return list;
     return [...list].sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name);
       const pa = a.price ?? Infinity;
@@ -53,12 +54,12 @@ function Catalog() {
     });
   }, [q, cat, colour, style, maxPrice, sort]);
 
-  const reset = () => { setQ(""); setCat(""); setColour(""); setStyle(""); setMaxPrice(""); setSort("name"); };
+  const reset = () => { setQ(""); setCat(""); setColour(""); setStyle(""); setMaxPrice(""); setSort("default"); };
   const active = q || cat || colour || style || maxPrice;
 
   return (
     <>
-      <PageHero crumbs={[{ label: "Каталог" }]} eyebrow="Коллекция WALLERA" title="Декоративные стеновые панели" text="Панели Alfix — 7 500 ₸ за лист 1 200 × 2 900 мм. Фактуру и наличие подтверждаем при заказе; монтаж, клей и доставка рассчитываются отдельно. Остальные карточки — концепты интерьеров, а не подтверждённые модели Alfix." />
+      <PageHero crumbs={[{ label: "Каталог" }]} eyebrow="Коллекция WALLERA" title="Декоративные стеновые панели" text="Панели Alfix в наличии — 7 500 ₸ за лист 1 200 × 2 900 мм. Под заказ: бамбуковые панели WPC, SPC-плитка для влажных зон, гибкие панели для колонн и арок, рейки, печать любого изображения, негорючие панели A1 и прозрачные LED-экраны. Карточки по стилям — концепты интерьеров для подбора." />
       <section className="container-x pb-24">
         <div className="mb-6 flex flex-wrap gap-2">
           <Chip on={!cat} onClick={() => setCat("")}>Все</Chip>
@@ -74,6 +75,7 @@ function Catalog() {
           </select>
           <input aria-label="Цена до, ₸" type="number" min={0} placeholder="Цена до, ₸" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className={fieldCls} />
           <select aria-label="Сортировка" value={sort} onChange={(e) => setSort(e.target.value)} className={fieldCls}>
+            <option value="default">Рекомендуемые</option>
             <option value="name">По названию</option>
             <option value="price_asc">Цена: по возрастанию</option>
             <option value="price_desc">Цена: по убыванию</option>
@@ -90,7 +92,7 @@ function Catalog() {
         {items.length === 0 ? (
           <div className="py-24 text-center">
             <p className="display text-3xl">Ничего не найдено</p>
-            <p className="mt-2 text-muted-foreground">Цены моделей пока уточняются, поэтому фильтр по цене может скрыть все позиции.</p>
+            <p className="mt-2 text-muted-foreground">Цены позиций под заказ рассчитываются индивидуально, поэтому фильтр по цене показывает только товары с фиксированной ценой.</p>
             <Button className="mt-6" onClick={reset}>Сбросить фильтры</Button>
           </div>
         ) : (

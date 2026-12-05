@@ -82,12 +82,12 @@ export function ProductCard({ p, view = "grid" }: { p: Product; view?: "grid" | 
           {p.dimensions ? `${p.dimensions.width}×${p.dimensions.height} мм` : "Размеры уточняются"}
         </p>
         <p className="mt-3 text-sm">
-          {p.price != null ? <><span className="font-semibold">{formatPrice(p.price)}</span> <span className="text-muted-foreground">{unitLabel(p.pricing_unit)}</span></> : <span className="text-muted-foreground">Цена уточняется · {unitLabel(p.pricing_unit)}</span>}
+          {p.price != null ? <><span className="font-semibold">{formatPrice(p.price)}</span> <span className="text-muted-foreground">{unitLabel(p.pricing_unit)}</span></> : <span className="text-muted-foreground">{p.stock_status === "preorder" ? "Под заказ · цена по запросу" : `Цена уточняется · ${unitLabel(p.pricing_unit)}`}</span>}
         </p>
         {p.placeholder && <p className="mt-1 text-[11px] uppercase tracking-wider text-olive">Образец карточки</p>}
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild size="sm" variant="outline"><Link to="/catalog/$slug" params={{ slug: p.slug }}>Подробнее</Link></Button>
-          <Button asChild size="sm" variant="ghost"><Link to="/calculator" search={{ product: p.slug }}>Рассчитать для моей стены</Link></Button>
+          {p.calc !== false && <Button asChild size="sm" variant="ghost"><Link to="/calculator" search={{ product: p.slug }}>Рассчитать для моей стены</Link></Button>}
         </div>
       </div>
     </article>

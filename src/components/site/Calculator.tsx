@@ -59,7 +59,7 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
 
   const details = [
     "Расчёт из калькулятора:",
-    ...(initialProduct && initialProduct !== modelId ? [`Выбранный концепт: ${initialProduct}; соответствие фактуре Alfix уточняется`] : []),
+    ...(initialProduct && initialProduct !== modelId ? [`Выбранный товар: ${initialProduct}; модель для расчёта уточним`] : []),
     `Модель: ${model?.name ?? "не выбрана"}`,
     ...walls.map((w, i) => `Стена ${i + 1}: ${fmt(num(w.width))} × ${fmt(num(w.height))} м`),
     ...openings.map((o, i) => `Проём ${i + 1}: ${fmt(num(o.width))} × ${fmt(num(o.height))} м`),
@@ -85,12 +85,12 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
           {model && (
             <span className="mt-2 block text-sm text-muted-foreground">
               {model.sheet ? `Лист ${model.sheet.width} × ${model.sheet.height} мм (${fmt(sheetArea(model.sheet))} м²)` : "Размер листа уточняется"}
-              {model.thickness ? `, толщина ${model.thickness} мм` : ""}.{" "}
-              <a href={model.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Поставщик Alfix</a>
+              {model.thickness ? `, толщина ${String(model.thickness).replace(".", ",")} мм` : ""}.{" "}
+              {model.source && <a href={model.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Поставщик Alfix</a>}
             </span>
           )}
         </label>
-        {initialProduct && initialProduct !== modelId && <p className="text-sm text-muted-foreground">Расчёт по предложению Alfix. Соответствие выбранного концепта фактурам поставщика уточним при заказе.</p>}
+        {initialProduct && initialProduct !== modelId && <p className="text-sm text-muted-foreground">Расчёт по выбранной модели панели. Если вы смотрели концепт интерьера, подберём под него фактуру при заказе.</p>}
 
         <RectList title="Стены" items={walls} onChange={setWalls} min={1} addLabel="Добавить стену" prefix="Стена" />
         <RectList title="Проёмы (окна, двери)" items={openings} onChange={setOpenings} min={0} addLabel="Добавить проём" prefix="Проём" />

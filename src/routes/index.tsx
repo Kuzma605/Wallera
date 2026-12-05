@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { IMG } from "@/data/images";
+import { IMG, type ImageKey } from "@/data/images";
 import { FAQ } from "@/data/content";
 import { PANEL_MODELS, formatPrice } from "@/config/site";
 import { seo, faqSchema } from "@/lib/seo";
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     ...seo({
       title: "WALLERA — декоративные стеновые панели в Алматы",
-      description: "WALLERA: стеновые панели Alfix по 7 500 ₸ за лист 1 200 × 2 900 мм в Алматы. Подбор фактуры и расчёт панелей. Монтаж и доставка рассчитываются отдельно.",
+      description: "Декоративные стеновые панели в Алматы: бамбуковые WPC, SPC-плитка для ванной, гибкие панели, рейки, печать на заказ и медиа-стены с LED-экранами. Панели Alfix — 7 500 ₸ за лист. Расчёт за день, монтаж под ключ.",
       path: "/",
     }),
     scripts: [ld(organizationSchema()), ld(websiteSchema()), ld(faqSchema(FAQ))],
@@ -29,6 +29,15 @@ const BENEFITS = [
   { t: "Подбор под ваш стиль", d: "Поможем выбрать коллекцию под интерьер, свет и мебель." },
   { t: "Комплектация под проект", d: "Рассчитаем панели и монтажные элементы для вашей стены." },
   { t: "Монтаж под ключ", d: "Замер, поставка и установка — одной командой." },
+];
+
+const DIRECTIONS: { t: string; d: string; href: string; img: ImageKey }[] = [
+  { t: "Бамбуковые панели", d: "Лист 1,1 × 2,8 м, 5–18 мм, более 100 декоров: дерево, мрамор, камень, ткань.", href: "/bamboo-panels", img: "mediaTvZone" },
+  { t: "Медиа-стены с LED", d: "Фирменная стена и прозрачный LED-экран: покупка или аренда.", href: "/media-walls", img: "mediaBusiness" },
+  { t: "SPC для ванной и кухни", d: "Водостойкая плитка 600 × 1200 под мрамор и камень — без затирки.", href: "/catalog?category=spc", img: "samples" },
+  { t: "Гибкие панели", d: "Травертин и камень для колонн, арок и радиусных стен.", href: "/catalog/flexible-spc", img: "living" },
+  { t: "Рейки и профили", d: "Ламели, волна, световые и алюминиевые профили для ритма и объёма.", href: "/catalog?category=rails", img: "tvWall" },
+  { t: "Печать на заказ", d: "Любое изображение или логотип на стене — для ресепшн и фотозон.", href: "/catalog/hd-print", img: "commercial" },
 ];
 
 const COMMERCIAL = ["Офисы", "Салоны красоты", "Кафе и рестораны", "Отели", "Клиники", "Ритейл"];
@@ -46,7 +55,7 @@ function Home() {
             Новая стена.<br />Новый интерьер.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-foreground/85 fade-up">
-            Панели Alfix для вашего интерьера. Подберём фактуру, рассчитаем количество листов и поможем с монтажом.
+            Бамбуковые панели, рейки, SPC и медиа-стены — без штукатурки и покраски. Подберём фактуру, рассчитаем листы и смонтируем под ключ.
           </p>
           <p className="mt-5 text-2xl font-semibold text-ink-foreground">
             {PANEL_MODELS[0]?.sheetPrice != null ? formatPrice(PANEL_MODELS[0].sheetPrice) : "Цена уточняется"} за лист
@@ -69,6 +78,26 @@ function Home() {
               <h2 className="display mt-3 text-3xl">{b.t}</h2>
               <p className="mt-3 text-sm text-muted-foreground">{b.d}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* DIRECTIONS */}
+      <section className="container-x pb-20 md:pb-32">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <SectionHead eyebrow="Материалы" title="Что можно сделать со стеной" text="От быстрого обновления одной стены до фирменной медиа-стены для бизнеса." />
+          <Link to="/catalog" className="text-sm underline underline-offset-4">Весь каталог</Link>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {DIRECTIONS.map((d) => (
+            <a key={d.t} href={d.href} className="group block">
+              <div className="overflow-hidden rounded-sm bg-muted">
+                <img src={IMG[d.img]} alt={d.t} loading="lazy" width={800} height={600} className="aspect-[4/3] w-full object-cover img-zoom" />
+              </div>
+              <h3 className="display mt-4 text-3xl">{d.t}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{d.d}</p>
+              <span className="mt-3 inline-block text-sm underline underline-offset-4">Подробнее</span>
+            </a>
           ))}
         </div>
       </section>
@@ -96,10 +125,10 @@ function Home() {
       {/* COLLECTIONS */}
       <section className="container-x pb-20 md:pb-32">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Коллекция" title="Панели Alfix и идеи для интерьера" text="Предложение Alfix — 7 500 ₸ за лист. Остальные карточки — концепты для подбора стиля; соответствие фактурам поставщика уточним при заказе." />
+          <SectionHead eyebrow="Коллекция" title="Популярные позиции" text="Панели Alfix — в наличии, 7 500 ₸ за лист. Остальные позиции — под заказ, цену рассчитаем по вашему объёму." />
           <Link to="/catalog" className="text-sm underline underline-offset-4">Весь каталог</Link>
         </div>
-        <FeaturedProducts />
+        <FeaturedProducts slugs={["alfix", "wpc-bamboo-8", "flexible-spc", "spc-wall-tiles", "hd-print", "wpc-rails", "fireproof-a1", "transparent-led-poster"]} />
       </section>
 
       {/* HOW */}
@@ -154,6 +183,23 @@ function Home() {
             <Button asChild variant="hero" size="lg" className="mt-10"><Link to="/designers">Стать партнёром</Link></Button>
           </div>
           <img src={IMG.samples} alt="Образцы фактур панелей WALLERA" loading="lazy" width={1600} height={1000} className="aspect-[4/3] w-full rounded-sm object-cover" />
+        </div>
+      </section>
+
+      {/* MEDIA WALLS */}
+      <section className="bg-ink text-ink-foreground section-y">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <img src={IMG.mediaBusiness} alt="Визуализация медиа-стены: стена с логотипом и прозрачный LED-постер" loading="lazy" width={940} height={900} className="w-full rounded-sm object-cover" />
+          <div>
+            <div className="eyebrow !text-ink-foreground/60 mb-4">Новое · Медиа-стены</div>
+            <h2 className="display text-4xl md:text-6xl">Стена с логотипом и экраном, который её не закрывает</h2>
+            <p className="mt-6 text-ink-foreground/80">Прозрачный LED-постер 0,75 × 2 м ставится перед декоративной стеной: между светодиодными линейками виден декор, а реклама и видео словно висят в воздухе. Контент — с телефона. Покупка или аренда для мероприятий.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="hero" size="lg"><Link to="/media-walls">Смотреть решения</Link></Button>
+              <Button asChild variant="heroOutline" size="lg"><Link to="/catalog/$slug" params={{ slug: "transparent-led-poster" }}>Об экране</Link></Button>
+            </div>
+            <p className="mt-6 text-xs text-ink-foreground/50">Изображение — визуализация WALLERA.</p>
+          </div>
         </div>
       </section>
 

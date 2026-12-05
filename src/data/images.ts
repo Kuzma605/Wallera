@@ -10,6 +10,9 @@ import tvWall from "@/assets/tv-wall.webp";
 import commercial from "@/assets/commercial.webp";
 import living from "@/assets/living.webp";
 import samples from "@/assets/samples.webp";
+/** Визуализации WALLERA (не фото реальных объектов): ТВ-зона и медиа-стена с прозрачным LED-постером */
+import mediaTvZone from "@/assets/media-tv-zone.webp";
+import mediaBusiness from "@/assets/media-business.webp";
 
-export const IMG = { hero, before, after, bedroom, tvWall, commercial, living, samples };
+export const IMG = { hero, before, after, bedroom, tvWall, commercial, living, samples, mediaTvZone, mediaBusiness };
 export type ImageKey = keyof typeof IMG;

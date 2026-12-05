@@ -12,12 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiAdvisorRouteImport } from './routes/ai-advisor'
+import { Route as BambooPanelsRouteImport } from './routes/bamboo-panels'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as DesignersRouteImport } from './routes/designers'
 import { Route as InspirationRouteImport } from './routes/inspiration'
 import { Route as InstallationRouteImport } from './routes/installation'
+import { Route as MediaWallsRouteImport } from './routes/media-walls'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiLeadsStatusRouteImport } from './routes/api.leads-status'
@@ -42,6 +44,11 @@ const AboutRoute = AboutRouteImport.update({
 const AiAdvisorRoute = AiAdvisorRouteImport.update({
   id: '/ai-advisor',
   path: '/ai-advisor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BambooPanelsRoute = BambooPanelsRouteImport.update({
+  id: '/bamboo-panels',
+  path: '/bamboo-panels',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessRoute = BusinessRouteImport.update({
@@ -72,6 +79,11 @@ const InspirationRoute = InspirationRouteImport.update({
 const InstallationRoute = InstallationRouteImport.update({
   id: '/installation',
   path: '/installation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaWallsRoute = MediaWallsRouteImport.update({
+  id: '/media-walls',
+  path: '/media-walls',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -129,12 +141,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-advisor': typeof AiAdvisorRoute
+  '/bamboo-panels': typeof BambooPanelsRoute
   '/business': typeof BusinessRoute
   '/calculator': typeof CalculatorRoute
   '/contacts': typeof ContactsRoute
   '/designers': typeof DesignersRoute
   '/inspiration': typeof InspirationRoute
   '/installation': typeof InstallationRoute
+  '/media-walls': typeof MediaWallsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
@@ -150,12 +164,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-advisor': typeof AiAdvisorRoute
+  '/bamboo-panels': typeof BambooPanelsRoute
   '/business': typeof BusinessRoute
   '/calculator': typeof CalculatorRoute
   '/contacts': typeof ContactsRoute
   '/designers': typeof DesignersRoute
   '/inspiration': typeof InspirationRoute
   '/installation': typeof InstallationRoute
+  '/media-walls': typeof MediaWallsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
@@ -172,12 +188,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-advisor': typeof AiAdvisorRoute
+  '/bamboo-panels': typeof BambooPanelsRoute
   '/business': typeof BusinessRoute
   '/calculator': typeof CalculatorRoute
   '/contacts': typeof ContactsRoute
   '/designers': typeof DesignersRoute
   '/inspiration': typeof InspirationRoute
   '/installation': typeof InstallationRoute
+  '/media-walls': typeof MediaWallsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
@@ -195,12 +213,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-advisor'
+    | '/bamboo-panels'
     | '/business'
     | '/calculator'
     | '/contacts'
     | '/designers'
     | '/inspiration'
     | '/installation'
+    | '/media-walls'
     | '/privacy'
     | '/sitemap.xml'
     | '/api/leads-status'
@@ -216,12 +236,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-advisor'
+    | '/bamboo-panels'
     | '/business'
     | '/calculator'
     | '/contacts'
     | '/designers'
     | '/inspiration'
     | '/installation'
+    | '/media-walls'
     | '/privacy'
     | '/sitemap.xml'
     | '/api/leads-status'
@@ -237,12 +259,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-advisor'
+    | '/bamboo-panels'
     | '/business'
     | '/calculator'
     | '/contacts'
     | '/designers'
     | '/inspiration'
     | '/installation'
+    | '/media-walls'
     | '/privacy'
     | '/sitemap.xml'
     | '/api/leads-status'
@@ -259,12 +283,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AiAdvisorRoute: typeof AiAdvisorRoute
+  BambooPanelsRoute: typeof BambooPanelsRoute
   BusinessRoute: typeof BusinessRoute
   CalculatorRoute: typeof CalculatorRoute
   ContactsRoute: typeof ContactsRoute
   DesignersRoute: typeof DesignersRoute
   InspirationRoute: typeof InspirationRoute
   InstallationRoute: typeof InstallationRoute
+  MediaWallsRoute: typeof MediaWallsRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiLeadsStatusRoute: typeof ApiLeadsStatusRoute
@@ -298,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-advisor'
       fullPath: '/ai-advisor'
       preLoaderRoute: typeof AiAdvisorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bamboo-panels': {
+      id: '/bamboo-panels'
+      path: '/bamboo-panels'
+      fullPath: '/bamboo-panels'
+      preLoaderRoute: typeof BambooPanelsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business': {
@@ -340,6 +373,13 @@ declare module '@tanstack/react-router' {
       path: '/installation'
       fullPath: '/installation'
       preLoaderRoute: typeof InstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media-walls': {
+      id: '/media-walls'
+      path: '/media-walls'
+      fullPath: '/media-walls'
+      preLoaderRoute: typeof MediaWallsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -419,12 +459,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiAdvisorRoute: AiAdvisorRoute,
+  BambooPanelsRoute: BambooPanelsRoute,
   BusinessRoute: BusinessRoute,
   CalculatorRoute: CalculatorRoute,
   ContactsRoute: ContactsRoute,
   DesignersRoute: DesignersRoute,
   InspirationRoute: InspirationRoute,
   InstallationRoute: InstallationRoute,
+  MediaWallsRoute: MediaWallsRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiLeadsStatusRoute: ApiLeadsStatusRoute,

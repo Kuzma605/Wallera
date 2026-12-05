@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PRODUCTS } from "@/data/products";
 import { SOLUTIONS } from "@/data/content";
 
-const STATIC = ["/", "/catalog", "/solutions", "/installation", "/calculator", "/ai-advisor", "/inspiration", "/designers", "/business", "/about", "/contacts", "/privacy"];
+const STATIC = ["/", "/catalog", "/bamboo-panels", "/media-walls", "/solutions", "/installation", "/calculator", "/ai-advisor", "/inspiration", "/designers", "/business", "/about", "/contacts", "/privacy"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

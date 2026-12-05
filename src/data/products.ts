@@ -1,5 +1,6 @@
 import type { ImageKey } from "./images";
 import { PANEL_MODELS } from "@/config/site";
+import { LINE_PRODUCTS } from "./lines";
 
 export type PricingUnit = "m2" | "sheet";
 export type StockStatus = "on_request" | "in_stock" | "preorder";
@@ -29,6 +30,8 @@ export interface Product {
   featured: boolean;
   /** true = название/данные — редактируемый образец, не подтверждённые сведения */
   placeholder: boolean;
+  /** false = товар не считается калькулятором листов (рейки, профили, экраны) */
+  calc?: boolean;
 }
 
 const pendingSpecs = [
@@ -71,6 +74,7 @@ export const PRODUCTS: Product[] = [
     ],
     placeholder: false, featured: true,
   },
+  ...LINE_PRODUCTS,
   { ...base, id: "p1", slug: "nordic-light", name: "Nordic Light", collection: "Светлое дерево", category: "wood", description: "Светлая древесная фактура для спокойных скандинавских интерьеров.", images: ["hero", "samples"], colour: "Светлый", style: "Сканди", featured: true },
   { ...base, id: "p2", slug: "natural-oak", name: "Natural Oak", collection: "Натуральный дуб", category: "wood", description: "Тёплый оттенок дуба с выразительным рельефом ламелей.", images: ["bedroom", "samples"], colour: "Натуральный", style: "Классика", featured: true },
   { ...base, id: "p3", slug: "walnut-line", name: "Walnut Line", collection: "Орех", category: "wood", description: "Глубокий ореховый тон для акцентных стен и ТВ-зон.", images: ["after", "samples"], colour: "Тёмный", style: "Современный", featured: true },
@@ -82,6 +86,14 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const CATEGORIES = [
+  { id: "supplier", label: "Alfix" },
+  { id: "wpc", label: "Бамбуковые WPC" },
+  { id: "spc", label: "SPC панели и плитка" },
+  { id: "flexible", label: "Гибкие панели" },
+  { id: "rails", label: "Рейки и профили" },
+  { id: "print", label: "Печать на заказ" },
+  { id: "fireproof", label: "Негорючие A1" },
+  { id: "led", label: "LED и медиа-стены" },
   { id: "wood", label: "Дерево" },
   { id: "stone", label: "Камень" },
   { id: "concrete", label: "Бетон" },

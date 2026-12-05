@@ -78,7 +78,7 @@ function ProductPage() {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Изображения — концепт-визуализации. Будут заменены фотографиями продукции поставщика.</p>
+          <p className="mt-3 text-xs text-muted-foreground">Изображения — визуализации интерьеров. Образцы и фото реальных декоров покажем по запросу.</p>
         </div>
         <div>
           <div className="eyebrow">{p.collection}</div>
@@ -86,17 +86,17 @@ function ProductPage() {
           {p.placeholder && <p className="mt-2 text-xs uppercase tracking-wider text-olive">Концепт интерьера — соответствие фактурам Alfix уточняется</p>}
           <p className="mt-6 text-lg text-muted-foreground">{p.description}</p>
           <div className="mt-8 border-y border-border py-6">
-            <div className="text-2xl">{p.price != null ? formatPrice(p.price) : "Цена уточняется"}</div>
+            <div className="text-2xl">{p.price != null ? formatPrice(p.price) : p.stock_status === "preorder" ? "Цена по запросу" : "Цена уточняется"}</div>
             <div className="mt-1 text-sm text-muted-foreground">Единица продажи: {unitLabel(p.pricing_unit)} · {stockLabel(p.stock_status)}</div>
           </div>
           <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
             <Spec k="Размер" v={p.dimensions ? `${p.dimensions.width}×${p.dimensions.height} мм` : "Уточняется"} />
-            <Spec k="Толщина" v={p.thickness ? `${p.thickness} мм` : "Уточняется"} />
+            <Spec k="Толщина" v={p.thickness ? `${String(p.thickness).replace(".", ",")} мм` : "Уточняется"} />
             <Spec k="Цвет" v={p.colour} />
             <Spec k="Стиль" v={p.style} />
           </dl>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <Button asChild size="lg"><a href="#calc">Рассчитать проект</a></Button>
+            <Button asChild size="lg"><a href={p.calc === false ? "#quote" : "#calc"}>{p.calc === false ? "Получить расчёт" : "Рассчитать проект"}</a></Button>
             <Button asChild size="lg" variant="outline"><a href="#quote">Уточнить наличие</a></Button>
             <Button asChild size="lg" variant="whatsapp" className="sm:col-span-2">
               <a href={whatsappUrl(`Здравствуйте! Интересует панель ${p.name} (${p.collection}). Подскажите цену и наличие.`)} target="_blank" rel="noopener noreferrer" onClick={onWhatsappClick("product")}>Спросить в WhatsApp</a>
@@ -108,7 +108,7 @@ function ProductPage() {
       <section className="container-x grid gap-10 border-t border-border py-16 md:grid-cols-3">
         <Info title="Технические характеристики">
           <ul className="space-y-2">{p.technical_specifications.map((s) => <li key={s.label} className="flex justify-between gap-4 border-b border-border pb-2"><span className="text-muted-foreground">{s.label}</span><span className="text-right">{s.value}</span></li>)}</ul>
-          {p.certification_documents.length === 0 && <p className="mt-3 text-xs text-muted-foreground">Документы предоставляются по запросу после подтверждения поставщиком.</p>}
+          {p.certification_documents.length === 0 && <p className="mt-3 text-xs text-muted-foreground">{p.stock_status === "preorder" ? "Характеристики — по данным производителя. Протоколы испытаний предоставим по запросу." : "Документы предоставляются по запросу после подтверждения поставщиком."}</p>}
         </Info>
         <Info title="Монтаж"><p>{p.installation_notes}</p></Info>
         <Info title="Уход"><p>{p.care_instructions}</p>
@@ -116,12 +116,14 @@ function ProductPage() {
         </Info>
       </section>
 
-      <section id="calc" className="bg-sand/50 section-y scroll-mt-24">
-        <div className="container-x">
-          <h2 className="display text-4xl md:text-5xl mb-10">Рассчитать для моей стены</h2>
-          <Calculator initialProduct={p.slug} />
-        </div>
-      </section>
+      {p.calc !== false && (
+        <section id="calc" className="bg-sand/50 section-y scroll-mt-24">
+          <div className="container-x">
+            <h2 className="display text-4xl md:text-5xl mb-10">Рассчитать для моей стены</h2>
+            <Calculator initialProduct={p.slug} />
+          </div>
+        </section>
+      )}
 
       <section id="quote" className="container-x section-y grid gap-12 lg:grid-cols-2 scroll-mt-24">
         <div>

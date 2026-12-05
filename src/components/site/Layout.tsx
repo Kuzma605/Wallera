@@ -7,15 +7,17 @@ import { whatsappUrl, onWhatsappClick } from "@/lib/whatsapp";
 import { SOLUTIONS } from "@/data/content";
 import { CATEGORIES } from "@/data/products";
 
-export const NAV = [
+/** wide: true — в шапке показывается только на очень широких экранах (2xl), в мобильном меню всегда. */
+export const NAV: readonly { to: string; label: string; wide?: boolean }[] = [
   { to: "/catalog", label: "Каталог" },
+  { to: "/bamboo-panels", label: "Бамбуковые панели" },
+  { to: "/media-walls", label: "Медиа-стены" },
   { to: "/solutions", label: "Решения" },
-  { to: "/ai-advisor", label: "Подбор по фото" },
-  { to: "/inspiration", label: "Наши работы" },
   { to: "/installation", label: "Монтаж" },
-  { to: "/designers", label: "Дизайнерам" },
-  { to: "/about", label: "О компании" },
-] as const;
+  { to: "/ai-advisor", label: "Подбор по фото", wide: true },
+  { to: "/designers", label: "Дизайнерам", wide: true },
+  { to: "/about", label: "О компании", wide: true },
+];
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -39,9 +41,9 @@ export function SiteHeader() {
       <div className="container-x flex h-16 items-center justify-between gap-6 md:h-20">
         <Logo />
         <nav aria-label="Основная навигация" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-sm">
+          <ul className="flex items-center gap-6 whitespace-nowrap text-sm">
             {NAV.map((n) => (
-              <li key={n.to}>
+              <li key={n.to} className={n.wide ? "hidden 2xl:block" : undefined}>
                 <Link to={n.to} className="text-foreground/75 transition-colors hover:text-foreground" activeProps={{ className: "text-foreground" }}>
                   {n.label}
                 </Link>
@@ -50,7 +52,7 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2 md:gap-4">
-          <a href={SITE.phoneHref} className="hidden items-center gap-2 text-sm xl:flex">
+          <a href={SITE.phoneHref} className="hidden items-center gap-2 whitespace-nowrap text-sm xl:flex">
             <Phone className="h-4 w-4" /> {SITE.phoneDisplay}
           </a>
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={onWhatsappClick("header")} aria-label="Написать в WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-full border border-border hover:border-foreground transition-colors">
