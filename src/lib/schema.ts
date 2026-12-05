@@ -1,5 +1,4 @@
 import { SITE } from "@/config/site";
-import logo from "@/assets/wallera-logo.png.asset.json";
 import { IMG } from "@/data/images";
 import type { Product } from "@/data/products";
 
@@ -17,8 +16,8 @@ export function organizationSchema() {
     "@id": ORG_ID,
     name: SITE.name,
     url: ORIGIN,
-    logo: abs(logo.url),
-    image: abs(logo.url),
+    logo: abs("/logo.png"),
+    image: abs("/logo.png"),
     description: "Декоративные стеновые панели и монтаж под ключ в Алматы.",
     telephone: "+77473170880",
     email: SITE.email,

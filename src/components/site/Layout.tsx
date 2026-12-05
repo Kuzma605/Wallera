@@ -6,7 +6,6 @@ import { SITE } from "@/config/site";
 import { whatsappUrl, onWhatsappClick } from "@/lib/whatsapp";
 import { SOLUTIONS } from "@/data/content";
 import { CATEGORIES } from "@/data/products";
-import logoAsset from "@/assets/wallera-logo.png.asset.json";
 
 export const NAV = [
   { to: "/catalog", label: "Каталог" },
@@ -21,7 +20,7 @@ export const NAV = [
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link to="/" className={`flex items-center ${className}`} aria-label="WALLERA — на главную">
-      <img src={logoAsset.url} alt="WALLERA — декоративные стеновые панели" width={64} height={64} className="h-12 w-12 rounded-full md:h-14 md:w-14" />
+      <img src="/logo-128.webp" alt="WALLERA — декоративные стеновые панели" width={64} height={64} className="h-12 w-12 rounded-full md:h-14 md:w-14" />
     </Link>
   );
 }
@@ -99,7 +98,7 @@ export function SiteFooter() {
     <footer className="bg-ink text-ink-foreground">
       <div className="container-x grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <img src={logoAsset.url} alt="WALLERA — декоративные стеновые панели" width={64} height={64} loading="lazy" className="h-14 w-14 rounded-full" />
+          <img src="/logo-128.webp" alt="WALLERA — декоративные стеновые панели" width={64} height={64} loading="lazy" className="h-14 w-14 rounded-full" />
           <p className="mt-4 max-w-xs text-sm text-ink-foreground/65">Декоративные стеновые панели и интерьерные решения под ключ. Алматы, Казахстан.</p>
           <div className="mt-6 flex gap-3">
             <Button asChild variant="whatsapp" size="sm"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={onWhatsappClick("footer")}>WhatsApp</a></Button>
