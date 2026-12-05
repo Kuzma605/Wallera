@@ -18,7 +18,7 @@ function Contacts() {
       <section className="container-x pb-24 grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         <div className="space-y-6">
           <Item k="Телефон"><a href={SITE.phoneHref}>{SITE.phoneDisplay}</a></Item>
-          <Item k="Email"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></Item>
+          <Item k="WhatsApp"><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{SITE.phoneDisplay}</a></Item>
           <Item k="Адрес"><span className="text-xl">{SITE.address}</span></Item>
           {SITE.hours && <Item k="Часы работы">{SITE.hours}</Item>}
           <Item k="БИН">{SITE.legal.bin}</Item>

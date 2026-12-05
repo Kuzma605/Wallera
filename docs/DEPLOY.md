@@ -11,10 +11,6 @@
 | AI-подбор `/ai-advisor` | Шлюз `ai.gateway.lovable.dev` | Подбор по фото через WhatsApp и форма заявки (адрес страницы прежний) |
 | SEO | Относительные canonical/og:url | Полные адреса `https://wallera.company/...`, og:image на своём домене, FAQPage и BreadcrumbList, 404 с `noindex`, место под код Яндекс Вебмастера |
 
-## 0. Сохранить старые заявки (до окончания подписки Lovable)
-
-Lovable → проект → Cloud → Database → таблица `leads` → Export (CSV). Сохраните файл у себя.
-
 ## 1. Telegram-бот для заявок (5 минут)
 
 1. В Telegram откройте **@BotFather** → `/newbot` → придумайте имя → получите **токен** вида `123456:ABC...`.
@@ -25,7 +21,9 @@ Lovable → проект → Cloud → Database → таблица `leads` → E
    `https://api.telegram.org/bot<ТОКЕН>/getUpdates` и найдите `"chat":{"id":-100...}`.
    Несколько получателей — через запятую.
 
-## 2. Своя база Supabase (10 минут, бесплатно)
+## 2. Своя база Supabase (не используется, по желанию)
+
+Сейчас заявки приходят только в Telegram, база не подключена. Если понадобится архив заявок:
 
 1. supabase.com → New project (регион ближе к Казахстану, например Frankfurt).
 2. SQL Editor → New query → вставьте содержимое `docs/supabase-leads.sql` → Run.
@@ -57,8 +55,7 @@ Lovable → проект → Cloud → Database → таблица `leads` → E
 
 Делать только после того, как временный адрес полностью работает.
 
-1. **Выпишите текущие DNS-записи** домена в Lovable (особенно MX и TXT, если на домене работает почта
-   `info@wallera.company`). Их нужно будет перенести, иначе почта перестанет работать.
+1. Почты на домене нет (MX-записей не было), поэтому переносить DNS-записи не нужно.
 2. Cloudflare → **Add a domain** → `wallera.company` → бесплатный план. Cloudflare покажет два NS-сервера.
 3. В Lovable в настройках домена укажите NS-серверы Cloudflare (если Lovable даёт менять NS).
    Если не даёт — сразу переходите к шагу 5 (перенос домена), он решает то же самое.
@@ -82,3 +79,12 @@ Lovable → проект → Cloud → Database → таблица `leads` → E
 Нужен свой ключ OpenAI или Google Gemini (оплата по факту). Прежний код — в истории git
 (`src/lib/advisor.server.ts`, коммит до `migrate-cloudflare-seo`): заменить `baseURL` шлюза Lovable
 на API провайдера и задать ключ секретом в Cloudflare.
+
+## Текущее состояние (5 декабря 2026)
+
+- Сайт: https://wallera.company на Cloudflare Workers (`wallera`), DNS домена на Cloudflare.
+- www и http → 301 на https://wallera.company (правило Redirect Rules + Always Use HTTPS).
+- Заявки: Telegram (секреты `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` в Runtime variables). Проверка: `/api/leads-status`.
+- Почты на домене нет; на сайте контакты только телефон и WhatsApp.
+- Google Search Console и Яндекс Вебмастер подтверждены, sitemap принят Google.
+- Регистрация домена пока в Lovable (Name.com), перенос возможен после 13.12.2026.

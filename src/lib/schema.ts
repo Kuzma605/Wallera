@@ -20,7 +20,6 @@ export function organizationSchema() {
     image: abs("/logo.png"),
     description: "Декоративные стеновые панели и монтаж под ключ в Алматы.",
     telephone: SITE.phoneHref.replace("tel:", ""),
-    email: SITE.email,
     address: { "@type": "PostalAddress", streetAddress: "проспект Аль-Фараби, 15, БЦ «Нурлы Тау», блок 4В, офис 1602", addressLocality: "Алматы", addressCountry: "KZ" },
     taxID: SITE.legal.bin,
     areaServed: { "@type": "City", name: "Алматы" },

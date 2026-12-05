@@ -111,7 +111,7 @@ export function SiteFooter() {
         <div className="md:col-span-2 text-sm space-y-2 text-ink-foreground/75">
           <div className="eyebrow !text-ink-foreground/50 mb-4">Контакты</div>
           <a href={SITE.phoneHref} className="block hover:text-ink-foreground">{SITE.phoneDisplay}</a>
-          <a href={`mailto:${SITE.email}`} className="block hover:text-ink-foreground">{SITE.email}</a>
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" onClick={onWhatsappClick("footer_contacts")} className="block hover:text-ink-foreground">WhatsApp: {SITE.phoneDisplay}</a>
           <p>{SITE.address}</p>
           <p>БИН {SITE.legal.bin}</p>
           <Link to="/contacts" className="block underline underline-offset-4">Все контакты</Link>

@@ -10,7 +10,6 @@ export const SITE = {
   whatsappIsPlaceholder: false,
   phoneDisplay: "+7 (707) 684-61-83",
   phoneHref: "tel:+77076846183",
-  email: "info@wallera.company",
   /** PLACEHOLDER */
   instagram: "https://instagram.com/",
   /** Подтверждено пользователем 15.10.2026 */

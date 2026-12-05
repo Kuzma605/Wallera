@@ -30,7 +30,7 @@ function Business() {
       <section className="container-x pb-20 grid gap-6 md:grid-cols-3 text-sm">
         <div className="rounded-sm bg-card border border-border p-6"><h3 className="display text-2xl">Документация</h3><p className="mt-2 text-muted-foreground">Технические документы предоставляются по запросу в объёме, подтверждённом поставщиком.</p></div>
         <div className="rounded-sm bg-card border border-border p-6"><h3 className="display text-2xl">Координация монтажа</h3><p className="mt-2 text-muted-foreground">Согласуем график с подрядчиками и режимом работы объекта.</p></div>
-        <div className="rounded-sm bg-card border border-border p-6"><h3 className="display text-2xl">Контакт</h3><p className="mt-2 text-muted-foreground">{SITE.phoneDisplay}<br />{SITE.email}</p></div>
+        <div className="rounded-sm bg-card border border-border p-6"><h3 className="display text-2xl">Контакт</h3><p className="mt-2 text-muted-foreground">{SITE.phoneDisplay}<br />WhatsApp и звонки</p></div>
       </section>
       <section id="brief" className="bg-sand/50 section-y scroll-mt-20">
         <div className="container-x grid gap-12 lg:grid-cols-2">
