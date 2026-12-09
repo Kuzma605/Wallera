@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { getSolution, SOLUTIONS, type Solution } from "@/data/content";
 import { getGuide } from "@/data/guides";
+import { getWork } from "@/data/works";
 import { PageHero, FeaturedProducts, HowItWorks, FinalCta, SectionHead, FaqList } from "./Blocks";
 import { LeadForm } from "./LeadForm";
 import { seo, breadcrumbSchema, faqSchema } from "@/lib/seo";
@@ -24,6 +25,7 @@ export function SolutionPage({ slug }: { slug: Solution["slug"] }) {
   const s = getSolution(slug);
   const isCommercial = s.group === "business";
   const guides = (s.guides ?? []).map(getGuide).filter((g) => g != null);
+  const work = s.work ? getWork(s.work) : undefined;
   const related = SOLUTIONS.filter((x) => x.slug !== slug && x.group === s.group);
   const others = SOLUTIONS.filter((x) => x.slug !== slug && x.group !== s.group);
   return (
@@ -52,6 +54,19 @@ export function SolutionPage({ slug }: { slug: Solution["slug"] }) {
                   <p key={i} className="mt-4 text-lg leading-relaxed text-muted-foreground">{t}</p>
                 ))}
               </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+      {work ? (
+        <section className="container-x pb-20 md:pb-28">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <SectionHead eyebrow="Наш объект" title={work.title} text={work.summary} />
+            <Link to="/works" hash={work.slug} className="text-sm underline underline-offset-4">Все фото объекта</Link>
+          </div>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            {work.photos.slice(0, 3).map((ph, i) => (
+              <img key={ph.image} src={IMG[ph.image]} alt={ph.alt} loading="lazy" width={960} height={1280} className={i === 2 ? "hidden aspect-[3/4] w-full rounded-sm object-cover md:block" : "aspect-[3/4] w-full rounded-sm object-cover"} />
             ))}
           </div>
         </section>
