@@ -14,6 +14,7 @@ export const NAV: readonly { to: string; label: string; wide?: boolean }[] = [
   { to: "/media-walls", label: "Медиа-стены" },
   { to: "/solutions", label: "Решения" },
   { to: "/installation", label: "Монтаж" },
+  { to: "/guides", label: "Статьи", wide: true },
   { to: "/ai-advisor", label: "Подбор по фото", wide: true },
   { to: "/designers", label: "Дизайнерам", wide: true },
   { to: "/about", label: "О компании", wide: true },
@@ -109,7 +110,7 @@ export function SiteFooter() {
         </div>
         <FooterCol title="Навигация" links={[...NAV, { to: "/calculator", label: "Калькулятор" }]} />
         <FooterCol title="Коллекции" links={CATEGORIES.map((c) => ({ to: "/catalog", label: c.label, search: { category: c.id } }))} />
-        <FooterCol title="Партнёрам" links={[{ to: "/designers", label: "Программа для дизайнеров" }, { to: "/business", label: "Коммерческие проекты" }, ...SOLUTIONS.map((s) => ({ to: `/solutions/${s.slug}`, label: s.title }))]} />
+        <FooterCol title="Решения" links={[...SOLUTIONS.map((s) => ({ to: `/solutions/${s.slug}`, label: s.h1 ?? s.title })), { to: "/guides", label: "Статьи" }, { to: "/designers", label: "Дизайнерам" }, { to: "/business", label: "Коммерческие проекты" }]} />
         <div className="md:col-span-2 text-sm space-y-2 text-ink-foreground/75">
           <div className="eyebrow !text-ink-foreground/50 mb-4">Контакты</div>
           <a href={SITE.phoneHref} className="block hover:text-ink-foreground">{SITE.phoneDisplay}</a>

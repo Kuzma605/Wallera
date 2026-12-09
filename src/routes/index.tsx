@@ -119,7 +119,7 @@ function Home() {
           <SectionHead eyebrow="Решения" title="Выберите пространство" />
           <Link to="/solutions" className="text-sm underline underline-offset-4">Все решения</Link>
         </div>
-        <SolutionCards />
+        <SolutionCards limit={4} />
       </section>
 
       {/* COLLECTIONS */}

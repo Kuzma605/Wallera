@@ -25,7 +25,10 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiLeadsStatusRouteImport } from './routes/api.leads-status'
 import { Route as CatalogIndexRouteImport } from './routes/catalog.index'
 import { Route as CatalogSlugRouteImport } from './routes/catalog.$slug'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
+import { Route as SolutionsSlugRouteImport } from './routes/solutions.$slug'
 import { Route as SolutionsBedroomRouteImport } from './routes/solutions.bedroom'
 import { Route as SolutionsCommercialRouteImport } from './routes/solutions.commercial'
 import { Route as SolutionsLivingRoomRouteImport } from './routes/solutions.living-room'
@@ -111,9 +114,24 @@ const CatalogSlugRoute = CatalogSlugRouteImport.update({
   path: '/catalog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
   id: '/solutions/',
   path: '/solutions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
+  id: '/solutions/$slug',
+  path: '/solutions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsBedroomRoute = SolutionsBedroomRouteImport.update({
@@ -153,11 +171,14 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/living-room': typeof SolutionsLivingRoomRoute
   '/solutions/tv-wall': typeof SolutionsTvWallRoute
   '/catalog/': typeof CatalogIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -176,11 +197,14 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/living-room': typeof SolutionsLivingRoomRoute
   '/solutions/tv-wall': typeof SolutionsTvWallRoute
   '/catalog': typeof CatalogIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
 }
 export interface FileRoutesById {
@@ -200,11 +224,14 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
   '/solutions/bedroom': typeof SolutionsBedroomRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/living-room': typeof SolutionsLivingRoomRoute
   '/solutions/tv-wall': typeof SolutionsTvWallRoute
   '/catalog/': typeof CatalogIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRouteTypes {
@@ -225,11 +252,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads-status'
     | '/catalog/$slug'
+    | '/guides/$slug'
+    | '/solutions/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
     | '/solutions/living-room'
     | '/solutions/tv-wall'
     | '/catalog/'
+    | '/guides/'
     | '/solutions/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -248,11 +278,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads-status'
     | '/catalog/$slug'
+    | '/guides/$slug'
+    | '/solutions/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
     | '/solutions/living-room'
     | '/solutions/tv-wall'
     | '/catalog'
+    | '/guides'
     | '/solutions'
   id:
     | '__root__'
@@ -271,11 +304,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/leads-status'
     | '/catalog/$slug'
+    | '/guides/$slug'
+    | '/solutions/$slug'
     | '/solutions/bedroom'
     | '/solutions/commercial'
     | '/solutions/living-room'
     | '/solutions/tv-wall'
     | '/catalog/'
+    | '/guides/'
     | '/solutions/'
   fileRoutesById: FileRoutesById
 }
@@ -295,11 +331,14 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiLeadsStatusRoute: typeof ApiLeadsStatusRoute
   CatalogSlugRoute: typeof CatalogSlugRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
+  SolutionsSlugRoute: typeof SolutionsSlugRoute
   SolutionsBedroomRoute: typeof SolutionsBedroomRoute
   SolutionsCommercialRoute: typeof SolutionsCommercialRoute
   SolutionsLivingRoomRoute: typeof SolutionsLivingRoomRoute
   SolutionsTvWallRoute: typeof SolutionsTvWallRoute
   CatalogIndexRoute: typeof CatalogIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
@@ -417,11 +456,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CatalogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solutions/': {
       id: '/solutions/'
       path: '/solutions'
       fullPath: '/solutions/'
       preLoaderRoute: typeof SolutionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/$slug': {
+      id: '/solutions/$slug'
+      path: '/solutions/$slug'
+      fullPath: '/solutions/$slug'
+      preLoaderRoute: typeof SolutionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solutions/bedroom': {
@@ -471,11 +531,14 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiLeadsStatusRoute: ApiLeadsStatusRoute,
   CatalogSlugRoute: CatalogSlugRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
+  SolutionsSlugRoute: SolutionsSlugRoute,
   SolutionsBedroomRoute: SolutionsBedroomRoute,
   SolutionsCommercialRoute: SolutionsCommercialRoute,
   SolutionsLivingRoomRoute: SolutionsLivingRoomRoute,
   SolutionsTvWallRoute: SolutionsTvWallRoute,
   CatalogIndexRoute: CatalogIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
 }
 export const routeTree = rootRouteImport

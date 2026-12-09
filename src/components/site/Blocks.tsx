@@ -139,10 +139,11 @@ export function BeforeAfter() {
   );
 }
 
-export function SolutionCards() {
+export function SolutionCards({ group, limit }: { group?: "space" | "material" | "business"; limit?: number } = {}) {
+  const items = SOLUTIONS.filter((s) => !group || s.group === group).slice(0, limit);
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      {SOLUTIONS.map((s) => (
+      {items.map((s) => (
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         <Link key={s.slug} to={`/solutions/${s.slug}` as any} className="group relative block overflow-hidden rounded-sm">
           <img src={IMG[s.image]} alt={`${s.title} — декоративные панели`} loading="lazy" width={600} height={800} className="aspect-[3/4] w-full object-cover img-zoom" />
