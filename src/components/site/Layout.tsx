@@ -7,17 +7,21 @@ import { whatsappUrl, onWhatsappClick } from "@/lib/whatsapp";
 import { SOLUTIONS } from "@/data/content";
 import { CATEGORIES } from "@/data/products";
 
-/** wide: true — в шапке показывается только на очень широких экранах (2xl), в мобильном меню всегда. */
-export const NAV: readonly { to: string; label: string; wide?: boolean }[] = [
+/**
+ * wide: true — в шапке показывается только на очень широких экранах (2xl), в мобильном меню всегда.
+ * menu: true — в шапке не показывается совсем, только в мобильном меню и подвале.
+ */
+export const NAV: readonly { to: string; label: string; wide?: boolean; menu?: boolean }[] = [
   { to: "/catalog", label: "Каталог" },
   { to: "/bamboo-panels", label: "Бамбуковые панели" },
   { to: "/media-walls", label: "Медиа-стены" },
   { to: "/solutions", label: "Решения" },
   { to: "/installation", label: "Монтаж" },
-  { to: "/guides", label: "Статьи", wide: true },
-  { to: "/ai-advisor", label: "Подбор по фото", wide: true },
-  { to: "/designers", label: "Дизайнерам", wide: true },
+  { to: "/works", label: "Наши работы", wide: true },
   { to: "/about", label: "О компании", wide: true },
+  { to: "/guides", label: "Статьи", menu: true },
+  { to: "/ai-advisor", label: "Подбор по фото", menu: true },
+  { to: "/designers", label: "Дизайнерам", menu: true },
 ];
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -44,7 +48,7 @@ export function SiteHeader() {
         <nav aria-label="Основная навигация" className="hidden lg:block">
           <ul className="flex items-center gap-6 whitespace-nowrap text-sm">
             {NAV.map((n) => (
-              <li key={n.to} className={n.wide ? "hidden 2xl:block" : undefined}>
+              <li key={n.to} className={n.menu ? "hidden" : n.wide ? "hidden 2xl:block" : undefined}>
                 <Link to={n.to} className="text-foreground/75 transition-colors hover:text-foreground" activeProps={{ className: "text-foreground" }}>
                   {n.label}
                 </Link>

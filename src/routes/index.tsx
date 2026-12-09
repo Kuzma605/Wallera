@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { IMG, type ImageKey } from "@/data/images";
 import { FAQ } from "@/data/content";
+import { FEATURED_WORK } from "@/data/works";
 import { PANEL_MODELS, formatPrice } from "@/config/site";
 import { seo, faqSchema } from "@/lib/seo";
 import { ld, organizationSchema, websiteSchema } from "@/lib/schema";
@@ -160,10 +161,25 @@ function Home() {
         </div>
       </section>
 
-      {/* PROJECTS */}
+      {/* REAL WORKS */}
       <section className="container-x section-y">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <SectionHead eyebrow="Вдохновение" title="Интерьеры с панелями" text="Концепт-проекты, демонстрирующие возможности коллекции. Реальные проекты появятся здесь после первых установок." />
+          <SectionHead eyebrow="Наши работы" title="Реальные объекты" text={FEATURED_WORK.summary} />
+          <Link to="/works" className="text-sm underline underline-offset-4">Все работы</Link>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          {FEATURED_WORK.photos.slice(0, 3).map((ph, i) => (
+            <Link key={ph.image} to="/works" className={i === 2 ? "hidden md:block" : "block"}>
+              <img src={IMG[ph.image]} alt={ph.alt} loading="lazy" width={960} height={1280} className="aspect-[3/4] w-full rounded-sm object-cover img-zoom" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="container-x pb-20 md:pb-32">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <SectionHead eyebrow="Вдохновение" title="Интерьеры с панелями" text="Концепт-проекты, демонстрирующие возможности коллекции. Реальные объекты — в разделе «Наши работы»." />
           <Link to="/inspiration" className="text-sm underline underline-offset-4">Вся галерея</Link>
         </div>
         <ProjectGrid limit={3} />

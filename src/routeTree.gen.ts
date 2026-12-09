@@ -22,6 +22,7 @@ import { Route as InstallationRouteImport } from './routes/installation'
 import { Route as MediaWallsRouteImport } from './routes/media-walls'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WorksRouteImport } from './routes/works'
 import { Route as ApiLeadsStatusRouteImport } from './routes/api.leads-status'
 import { Route as CatalogIndexRouteImport } from './routes/catalog.index'
 import { Route as CatalogSlugRouteImport } from './routes/catalog.$slug'
@@ -99,6 +100,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorksRoute = WorksRouteImport.update({
+  id: '/works',
+  path: '/works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiLeadsStatusRoute = ApiLeadsStatusRouteImport.update({
   id: '/api/leads-status',
   path: '/api/leads-status',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/media-walls': typeof MediaWallsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/works': typeof WorksRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/media-walls': typeof MediaWallsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/works': typeof WorksRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/media-walls': typeof MediaWallsRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/works': typeof WorksRoute
   '/api/leads-status': typeof ApiLeadsStatusRoute
   '/catalog/$slug': typeof CatalogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/media-walls'
     | '/privacy'
     | '/sitemap.xml'
+    | '/works'
     | '/api/leads-status'
     | '/catalog/$slug'
     | '/guides/$slug'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/media-walls'
     | '/privacy'
     | '/sitemap.xml'
+    | '/works'
     | '/api/leads-status'
     | '/catalog/$slug'
     | '/guides/$slug'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/media-walls'
     | '/privacy'
     | '/sitemap.xml'
+    | '/works'
     | '/api/leads-status'
     | '/catalog/$slug'
     | '/guides/$slug'
@@ -329,6 +341,7 @@ export interface RootRouteChildren {
   MediaWallsRoute: typeof MediaWallsRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WorksRoute: typeof WorksRoute
   ApiLeadsStatusRoute: typeof ApiLeadsStatusRoute
   CatalogSlugRoute: typeof CatalogSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
@@ -435,6 +448,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/works': {
+      id: '/works'
+      path: '/works'
+      fullPath: '/works'
+      preLoaderRoute: typeof WorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/leads-status': {
       id: '/api/leads-status'
       path: '/api/leads-status'
@@ -529,6 +549,7 @@ const rootRouteChildren: RootRouteChildren = {
   MediaWallsRoute: MediaWallsRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WorksRoute: WorksRoute,
   ApiLeadsStatusRoute: ApiLeadsStatusRoute,
   CatalogSlugRoute: CatalogSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
