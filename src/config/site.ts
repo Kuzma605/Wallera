@@ -84,7 +84,7 @@ export const PANEL_MODELS: PanelModel[] = [
   sheetModel("carbon-crystal", "Панель «Углеродный кристалл»", 1100, 2800, 5),
   sheetModel("impact-resistant", "Противоударная панель", 1100, 2800, 8),
   sheetModel("hd-print", "Панель с HD-печатью", 1100, 2800, 5),
-  sheetModel("fireproof-a1", "Негорючая панель A1", 1220, 2440, 5),
+  sheetModel("fireproof-a1", "Панель B1 на стекломагниевой основе", 1220, 2440, 5),
   sheetModel("spc-sheet", "SPC-панель 5 мм", 1220, 2800, 5),
   sheetModel("spc-honeycomb", "SPC на алюминиевых сотах", 1100, 2800, 8),
   sheetModel("flexible-spc", "Гибкая панель F-SPC", 1238, 3000, 2.5),

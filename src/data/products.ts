@@ -92,7 +92,7 @@ export const CATEGORIES = [
   { id: "flexible", label: "Гибкие панели" },
   { id: "rails", label: "Рейки и профили" },
   { id: "print", label: "Печать на заказ" },
-  { id: "fireproof", label: "Негорючие A1" },
+  { id: "fireproof", label: "Трудногорючие B1" },
   { id: "led", label: "LED и медиа-стены" },
   { id: "wood", label: "Дерево" },
   { id: "stone", label: "Камень" },
