@@ -18,6 +18,9 @@ type RectStr = { width: string; height: string };
 const PENDING = "Рассчитывается после уточнения условий";
 const num = (s: string) => Math.max(0, parseFloat(s.replace(",", ".")) || 0);
 const fmt = (n: number) => n.toFixed(2).replace(".", ",");
+const MAX_WALL_WIDTH = 15; // m
+const MAX_WALL_HEIGHT = 6; // m
+const MAX_AREA = 500; // m²
 
 export function Calculator({ compact = false, initialProduct = "" }: Props) {
   const [walls, setWalls] = useState<RectStr[]>([{ width: "4", height: "2.7" }]);
@@ -56,8 +59,19 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
   }, [res.net, compact]);
 
   const invalidOpen = res.openings > res.gross && res.gross > 0;
+  // Typical mistake: sizes typed in centimetres (262 instead of 2.62).
+  const suspicious =
+    walls.some((w) => num(w.width) > MAX_WALL_WIDTH || num(w.height) > MAX_WALL_HEIGHT) || res.gross > MAX_AREA;
+  const toMetres = (list: RectStr[]) =>
+    list.map((r) => ({ width: String(+(num(r.width) / 100).toFixed(2)), height: String(+(num(r.height) / 100).toFixed(2)) }));
+  const convertFromCm = () => {
+    setWalls(toMetres(walls));
+    setOpenings(toMetres(openings));
+    track("calculator_cm_fix", { compact });
+  };
 
   const details = [
+    ...(suspicious ? ["⚠ ПРОВЕРИТЬ РАЗМЕРЫ: похоже, введены сантиметры вместо метров"] : []),
     "Расчёт из калькулятора:",
     ...(initialProduct && initialProduct !== modelId ? [`Выбранный товар: ${initialProduct}; модель для расчёта уточним`] : []),
     `Модель: ${model?.name ?? "не выбрана"}`,
@@ -93,8 +107,18 @@ export function Calculator({ compact = false, initialProduct = "" }: Props) {
         {initialProduct && initialProduct !== modelId && <p className="text-sm text-muted-foreground">Расчёт по выбранной модели панели. Если вы смотрели концепт интерьера, подберём под него фактуру при заказе.</p>}
 
         <RectList title="Стены" items={walls} onChange={setWalls} min={1} addLabel="Добавить стену" prefix="Стена" />
+        <p className="-mt-3 text-sm text-muted-foreground">Размеры вводятся в метрах: 262 см = 2,62 м.</p>
         <RectList title="Проёмы (окна, двери)" items={openings} onChange={setOpenings} min={0} addLabel="Добавить проём" prefix="Проём" />
         {invalidOpen && <p className="text-sm text-destructive">Площадь проёмов больше площади стен</p>}
+        {suspicious && (
+          <div role="alert" className="rounded-sm border border-destructive/40 bg-destructive/5 p-4 text-sm">
+            <p className="font-semibold text-destructive">Проверьте размеры: {fmt(res.gross)} м² — это очень большая площадь.</p>
+            <p className="mt-1 text-muted-foreground">Похоже, размеры введены в сантиметрах. Калькулятор считает в метрах.</p>
+            <button type="button" onClick={convertFromCm} className="mt-3 inline-flex h-10 items-center rounded-sm border border-foreground px-4 font-medium hover:bg-foreground hover:text-background">
+              Да, это сантиметры — пересчитать в метры
+            </button>
+          </div>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-2">
           <NumField label="Запас на подрезку, %" value={waste} onChange={setWaste} step="1" />
@@ -186,8 +210,8 @@ function RectList({ title, items, onChange, min, addLabel, prefix }: { title: st
       <div className="space-y-3">
         {items.map((r, i) => (
           <div key={i} className="grid grid-cols-[1fr_1fr_auto] items-end gap-3">
-            <NumField label={`${prefix} ${i + 1}: ширина, м`} value={r.width} onChange={(v) => set(i, "width", v)} placeholder="0" />
-            <NumField label="высота, м" value={r.height} onChange={(v) => set(i, "height", v)} placeholder="0" />
+            <NumField label={`${prefix} ${i + 1}: ширина, м`} value={r.width} onChange={(v) => set(i, "width", v)} placeholder="напр. 2,62" />
+            <NumField label="высота, м" value={r.height} onChange={(v) => set(i, "height", v)} placeholder="напр. 2,7" />
             <button
               type="button"
               aria-label={`Удалить: ${prefix} ${i + 1}`}

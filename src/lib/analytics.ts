@@ -5,6 +5,7 @@
 export type AnalyticsEvent =
   | "calculator_started"
   | "calculator_completed"
+  | "calculator_cm_fix"
   | "estimate_form_submitted"
   | "whatsapp_clicked"
   | "product_viewed"
